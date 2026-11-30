@@ -61,7 +61,7 @@ function injectMeta(html, { title, description, canonical, robots = "index,follo
   return cleanHtml
     .replace(/<title>.*?<\/title>/s, `<title>${safeTitle}</title>`)
     .replace("</head>", `${tags}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root">${fallbackContent}</div>`);
+    .replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root">${fallbackContent}</div>`);
 }
 
 const seoDir = path.join(dist, "seo");
