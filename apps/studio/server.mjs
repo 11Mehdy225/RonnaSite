@@ -133,6 +133,28 @@ function adminAuthorized(req) {
   return received.length === expected.length && crypto.timingSafeEqual(received, expected);
 }
 
+function signedDownloadAuthorized(req, event, uploadId) {
+  try {
+    const payload = decodeReceipt(String(req.query.access || ""));
+    return payload.purpose === "admin-download"
+      && payload.eventSlug === event.slug
+      && payload.uploadId === uploadId;
+  } catch {
+    return false;
+  }
+}
+
+async function readUploadRecord(event, uploadId) {
+  if (STORAGE_MODE === "vercel-blob") {
+    const recordKey = `${event.storagePrefix}/records/${uploadId}.json`;
+    const result = await getBlob(recordKey, { access: "private", useCache: false });
+    if (!result?.stream) return null;
+    return JSON.parse(await streamToString(Readable.fromWeb(result.stream)));
+  }
+  const recordPath = path.join(LOCAL_STORAGE_DIR, event.storagePrefix, "records", `${uploadId}.json`);
+  return JSON.parse(await fs.promises.readFile(recordPath, "utf8"));
+}
+
 async function streamToString(stream) {
   if (typeof stream?.transformToString === "function") return stream.transformToString();
   const chunks = [];
@@ -356,7 +378,10 @@ app.get("/api/admin/uploads", adminLimiter, async (req, res, next) => {
       ...record,
       downloadUrl: STORAGE_MODE === "s3"
         ? await getSignedUrl(s3, new GetObjectCommand({ Bucket: BUCKET, Key: record.objectKey }), { expiresIn: 15 * 60 })
-        : `${originFor(req)}/api/admin/download/${encodeURIComponent(record.uploadId)}?event=${encodeURIComponent(event.slug)}`
+        : `${originFor(req)}/api/admin/download/${encodeURIComponent(record.uploadId)}?event=${encodeURIComponent(event.slug)}`,
+      downloadLinkUrl: STORAGE_MODE === "s3"
+        ? null
+        : `${originFor(req)}/api/admin/download-link/${encodeURIComponent(record.uploadId)}?event=${encodeURIComponent(event.slug)}`
     })));
     items.sort((a, b) => String(b.uploadedAt).localeCompare(String(a.uploadedAt)));
     res.json({ ok: true, event: publicEvent(event), items });
@@ -365,27 +390,53 @@ app.get("/api/admin/uploads", adminLimiter, async (req, res, next) => {
   }
 });
 
-app.get("/api/admin/download/:uploadId", adminLimiter, async (req, res, next) => {
+app.post("/api/admin/download-link/:uploadId", adminLimiter, async (req, res, next) => {
   try {
     if (!["local", "vercel-blob"].includes(STORAGE_MODE)) return res.status(404).end();
     if (!adminAuthorized(req)) return res.status(401).json({ ok: false, message: "Accès administrateur refusé." });
     const event = getEvent(String(req.query.event || ""));
-    if (!event) return res.status(404).end();
-    let record;
-    if (STORAGE_MODE === "vercel-blob") {
-      const recordKey = `${event.storagePrefix}/records/${req.params.uploadId}.json`;
-      const result = await getBlob(recordKey, { access: "private", useCache: false });
-      if (!result?.stream) return res.status(404).end();
-      record = JSON.parse(await streamToString(Readable.fromWeb(result.stream)));
-    } else {
-      const recordPath = path.join(LOCAL_STORAGE_DIR, event.storagePrefix, "records", `${req.params.uploadId}.json`);
-      record = JSON.parse(await fs.promises.readFile(recordPath, "utf8"));
+    if (!event) return res.status(404).json({ ok: false, message: "Événement introuvable." });
+    const uploadId = String(req.params.uploadId || "");
+    if (!/^[0-9a-f-]{36}$/i.test(uploadId)) return res.status(400).json({ ok: false, message: "Vidéo invalide." });
+
+    const record = await readUploadRecord(event, uploadId);
+    if (!record || record.uploadId !== uploadId || record.eventSlug !== event.slug) {
+      return res.status(404).json({ ok: false, message: "Vidéo introuvable." });
     }
+
+    const access = encodeReceipt({
+      purpose: "admin-download",
+      eventSlug: event.slug,
+      uploadId,
+      exp: Date.now() + 5 * 60 * 1000
+    });
+    const downloadUrl = `${originFor(req)}/api/admin/download/${encodeURIComponent(uploadId)}?event=${encodeURIComponent(event.slug)}&access=${encodeURIComponent(access)}`;
+    res.setHeader("Cache-Control", "private, no-store");
+    res.json({ ok: true, downloadUrl, expiresIn: 300, filename: record.originalFilename });
+  } catch (error) {
+    if (error.code === "NotFound" || error.name === "NoSuchKey" || error.code === "ENOENT") {
+      return res.status(404).json({ ok: false, message: "Vidéo introuvable." });
+    }
+    next(error);
+  }
+});
+
+app.get("/api/admin/download/:uploadId", adminLimiter, async (req, res, next) => {
+  try {
+    if (!["local", "vercel-blob"].includes(STORAGE_MODE)) return res.status(404).end();
+    const event = getEvent(String(req.query.event || ""));
+    if (!event) return res.status(404).end();
+    if (!adminAuthorized(req) && !signedDownloadAuthorized(req, event, req.params.uploadId)) {
+      return res.status(401).json({ ok: false, message: "Lien de téléchargement invalide ou expiré." });
+    }
+    const record = await readUploadRecord(event, req.params.uploadId);
+    if (!record) return res.status(404).end();
     const downloadName = String(record.originalFilename || `${record.uploadId}.mp4`);
     const encodedName = encodeURIComponent(downloadName).replace(/['()*]/g, (character) => `%${character.charCodeAt(0).toString(16).toUpperCase()}`);
     res.setHeader("Content-Type", record.contentType || "application/octet-stream");
     res.setHeader("Content-Disposition", `attachment; filename*=UTF-8''${encodedName}`);
     res.setHeader("Cache-Control", "private, no-store");
+    if (record.size) res.setHeader("Content-Length", String(record.size));
 
     if (STORAGE_MODE === "vercel-blob") {
       const result = await getBlob(record.objectKey, { access: "private", useCache: false });

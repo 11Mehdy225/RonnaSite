@@ -46,19 +46,22 @@ function dateHeading(value) {
 }
 
 async function authorizedDownload(item, token) {
-  if (!item.downloadUrl.includes("/api/admin/download/")) {
+  if (!item.downloadLinkUrl) {
     window.open(item.downloadUrl, "_blank", "noopener,noreferrer");
     return;
   }
-  const response = await fetch(item.downloadUrl, { headers: { Authorization: `Bearer ${token}` } });
-  if (!response.ok) throw new Error("Le téléchargement a échoué.");
-  const blob = await response.blob();
-  const url = URL.createObjectURL(blob);
+  const response = await fetch(item.downloadLinkUrl, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}` }
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || !data.downloadUrl) throw new Error(data.message || "Impossible de préparer le téléchargement.");
   const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.download = item.originalFilename || `${item.uploadId}.mp4`;
+  anchor.href = data.downloadUrl;
+  anchor.download = data.filename || item.originalFilename || `${item.uploadId}.mp4`;
+  document.body.append(anchor);
   anchor.click();
-  URL.revokeObjectURL(url);
+  anchor.remove();
 }
 
 function renderUploads() {
@@ -101,9 +104,19 @@ function renderUploads() {
         <small>${escapeHtml(item.originalFilename)} · ${new Date(item.uploadedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Abidjan" })}</small>
       </div>
       <button type="button">Télécharger</button>`;
-    article.querySelector("button").addEventListener("click", async () => {
-      try { await authorizedDownload(item, currentToken); }
+    article.querySelector("button").addEventListener("click", async (event) => {
+      const button = event.currentTarget;
+      button.disabled = true;
+      button.textContent = "Préparation…";
+      try {
+        await authorizedDownload(item, currentToken);
+        showMessage(`Le téléchargement de « ${item.originalFilename || "la vidéo"} » a démarré.`);
+      }
       catch (error) { showMessage(error.message, true); }
+      finally {
+        button.disabled = false;
+        button.textContent = "Télécharger";
+      }
     });
     list.append(article);
   }
