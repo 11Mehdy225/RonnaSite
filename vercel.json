@@ -21,6 +21,90 @@
       "destination": "/api"
     },
     {
+      "source": "/admin/:path*",
+      "destination": "/seo/noindex.html"
+    },
+    {
+      "source": "/groupe",
+      "destination": "/seo/groupe.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/seo/services.html"
+    },
+    {
+      "source": "/actualites",
+      "destination": "/seo/actualites.html"
+    },
+    {
+      "source": "/actualites/:slug",
+      "destination": "/seo/actualite-detail.html"
+    },
+    {
+      "source": "/realisations",
+      "destination": "/seo/realisations.html"
+    },
+    {
+      "source": "/realisations/:slug",
+      "destination": "/seo/realisation-detail.html"
+    },
+    {
+      "source": "/fondation",
+      "destination": "/seo/fondation.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/seo/contact.html"
+    },
+    {
+      "source": "/outils",
+      "destination": "/seo/outils.html"
+    },
+    {
+      "source": "/audit-express",
+      "destination": "/seo/audit-express.html"
+    },
+    {
+      "source": "/devis-express",
+      "destination": "/seo/devis-express.html"
+    },
+    {
+      "source": "/cahier-des-charges",
+      "destination": "/seo/cahier-des-charges.html"
+    },
+    {
+      "source": "/diagnostic-visibilite",
+      "destination": "/seo/diagnostic-visibilite.html"
+    },
+    {
+      "source": "/calculateur-roi",
+      "destination": "/seo/calculateur-roi.html"
+    },
+    {
+      "source": "/plan-transformation",
+      "destination": "/seo/plan-transformation.html"
+    },
+    {
+      "source": "/mentions-legales",
+      "destination": "/seo/mentions-legales.html"
+    },
+    {
+      "source": "/creation-site-web-abidjan",
+      "destination": "/seo/creation-site-web-abidjan.html"
+    },
+    {
+      "source": "/developpement-application-web-mobile",
+      "destination": "/seo/developpement-application-web-mobile.html"
+    },
+    {
+      "source": "/transformation-digitale-cote-ivoire",
+      "destination": "/seo/transformation-digitale-cote-ivoire.html"
+    },
+    {
+      "source": "/production-audiovisuelle-abidjan",
+      "destination": "/seo/production-audiovisuelle-abidjan.html"
+    },
+    {
       "source": "/:path((?!api(?:/|$)).*)",
       "destination": "/index.html"
     }

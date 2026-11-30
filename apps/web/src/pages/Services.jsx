@@ -115,7 +115,7 @@ export default function Services() {
   const [activeService, setActiveService] = useState(null);
   return (
     <>
-      <SEO title="Services" description="Découvrez les services numériques, médias, conseil, formation et sécurité proposés par RONNA GROUP." canonical="https://www.ronnagroup.net/services" />
+      <SEO title="Services numériques à Abidjan" description="Sites web, applications, communication digitale, production média, audit, sécurité, formation et conseil pour les entreprises en Côte d’Ivoire." canonical="https://www.ronnagroup.net/services" />
       <main style={styles.page}>
         <header style={styles.hero}>
           <div style={styles.heroInner}>

@@ -9,13 +9,13 @@ import tv from "../../assets/brands/services/tv.PNG";
 import { Link } from "react-router-dom";
 
 const SERVICES = [
-  { name: "Ronna Développement", category: "Produit numérique", code: "ronna-developpement", icon: dev, desc: "Applications web et mobiles, API et solutions métier sur mesure." },
-  { name: "Ronna Web", category: "Présence en ligne", code: "ronna-web", icon: web, desc: "Sites institutionnels et plateformes conçus pour informer et convertir." },
-  { name: "Ronna Digital", category: "Communication", code: "ronna-digital", icon: digital, desc: "Stratégie, contenus et accompagnement de votre présence numérique." },
+  { name: "Ronna Développement", category: "Produit numérique", code: "ronna-developpement", path: "/developpement-application-web-mobile", icon: dev, desc: "Applications web et mobiles, API et solutions métier sur mesure." },
+  { name: "Ronna Web", category: "Présence en ligne", code: "ronna-web", path: "/creation-site-web-abidjan", icon: web, desc: "Sites institutionnels et plateformes conçus pour informer et convertir." },
+  { name: "Ronna Digital", category: "Communication", code: "ronna-digital", path: "/transformation-digitale-cote-ivoire", icon: digital, desc: "Stratégie, contenus et accompagnement de votre présence numérique." },
   { name: "Ronna Audit", category: "Diagnostic", code: "ronna-audit", icon: audit, desc: "Analyse de l’existant et plan d’amélioration priorisé." },
   { name: "Ronna Conseil & Management", category: "Pilotage", code: "ronna-conseil-management", icon: conseil, desc: "Cadrage, organisation, ressources humaines et gouvernance de projet." },
   { name: "Ronna Formation", category: "Compétences", code: "ronna-formation", icon: formation, desc: "Formations pratiques et accompagnement des équipes." },
-  { name: "Ronna TV", category: "Média", code: "ronna-tv", icon: tv, desc: "Production de contenus, podcast et diffusion multicanale." },
+  { name: "Ronna TV", category: "Média", code: "ronna-tv", path: "/production-audiovisuelle-abidjan", icon: tv, desc: "Production de contenus, podcast et diffusion multicanale." },
   { name: "Ronna Sécurité", category: "Protection", code: "ronna-securite", icon: securite, desc: "Prévention, hygiène numérique et mesures de protection adaptées." },
 ];
 
@@ -34,7 +34,7 @@ export default function ServicesBanners() {
 
         <div style={styles.grid}>
           {SERVICES.map((service) => (
-            <Link key={service.name} to={`/services#${service.code}`} style={styles.card} className="rg-home-service-card">
+            <Link key={service.name} to={service.path || `/services#${service.code}`} style={styles.card} className="rg-home-service-card">
               <div style={styles.iconWrap}>
                 <img src={service.icon} alt="" style={styles.icon} loading="lazy" decoding="async" />
               </div>

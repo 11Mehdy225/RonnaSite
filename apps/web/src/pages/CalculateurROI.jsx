@@ -134,7 +134,7 @@ export default function CalculateurROI() {
 
   return (
     <>
-      <SEO title="Calculateur ROI Digital | Ronna Group" description="Estimez le retour sur investissement potentiel de votre projet digital et comparez trois scénarios." canonical="https://www.ronnagroup.net/calculateur-roi-digital" />
+      <SEO title="Calculateur ROI Digital | Ronna Group" description="Estimez le retour sur investissement potentiel de votre projet digital et comparez trois scénarios." canonical="https://www.ronnagroup.net/calculateur-roi" />
       <main className="rg-roi">
         <header className="rg-roi__hero">
           <div><span>Outil gratuit • 3 minutes</span><h1>Estimez le retour de votre investissement digital.</h1><p>Transformez vos objectifs commerciaux et vos gains de productivité en une simulation claire, avec trois niveaux de prudence.</p></div>

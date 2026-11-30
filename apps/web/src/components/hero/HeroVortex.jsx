@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 const WORDS = [
-  "Tech & Innovation",
+  "Agence digitale à Abidjan",
   "L’Afrique en avant",
   "Solutions numériques",
   "Vision • Impact • Performance",

@@ -19,6 +19,7 @@ const DiagnosticVisibilite = lazy(() => import("../pages/DiagnosticVisibilite.js
 const CalculateurROI = lazy(() => import("../pages/CalculateurROI.jsx"));
 const PlanTransformation = lazy(() => import("../pages/PlanTransformation.jsx"));
 const Outils = lazy(() => import("../pages/Outils.jsx"));
+const SeoServiceLanding = lazy(() => import("../pages/SeoServiceLanding.jsx"));
 
 const AdminLogin = lazy(() => import("../components/admin/AdminLogin.jsx"));
 const AdminQuotes = lazy(() => import("../components/admin/AdminQuotes.jsx"));
@@ -88,6 +89,10 @@ export const routes = [
   { path: "/calculateur-roi", element: <CalculateurROI /> },
   { path: "/plan-transformation", element: <PlanTransformation /> },
   { path: "/outils", element: <Outils /> },
+  { path: "/creation-site-web-abidjan", element: <SeoServiceLanding /> },
+  { path: "/developpement-application-web-mobile", element: <SeoServiceLanding /> },
+  { path: "/transformation-digitale-cote-ivoire", element: <SeoServiceLanding /> },
+  { path: "/production-audiovisuelle-abidjan", element: <SeoServiceLanding /> },
   { path: "/contact", element: <Contact /> },
   { path: "/fondation", element: <Fondation /> }
 ];

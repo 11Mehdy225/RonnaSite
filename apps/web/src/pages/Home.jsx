@@ -34,8 +34,8 @@ export default function Home() {
   return (
     <>
      <SEO
-  title="Accueil"
-  description="Ronna Group développe des projets stratégiques et des actions solidaires en Côte d’Ivoire."
+  title="Agence digitale à Abidjan"
+  description="Ronna Group conçoit des sites web, applications et solutions numériques pour les entreprises et institutions à Abidjan et en Côte d’Ivoire."
   canonical="https://www.ronnagroup.net/"
 />
     <main>
