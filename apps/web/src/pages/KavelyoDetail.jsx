@@ -80,6 +80,29 @@ const PLANS = [
   }
 ];
 
+function MacLaptopIcon() {
+  return (
+    <svg viewBox="0 0 80 80" role="img" aria-labelledby="kavelyo-macos-icon-title">
+      <title id="kavelyo-macos-icon-title">Ordinateur portable représentant la future application Kavelyo pour macOS</title>
+      <rect x="14" y="14" width="52" height="38" rx="5" fill="none" stroke="currentColor" strokeWidth="3" />
+      <path d="M8 58h64l-5 8H13l-5-8Z" fill="none" stroke="currentColor" strokeLinejoin="round" strokeWidth="3" />
+      <path d="M40 25c-4 0-7 3.4-7 7.8 0 5.5 3.6 10.2 7 10.2s7-4.7 7-10.2c0-4.4-3-7.8-7-7.8Z" fill="currentColor" opacity=".9" />
+      <path d="M42 22c.4-2.4 2.1-4.1 4.3-4.7-.1 2.5-1.8 4.3-4.3 4.7Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+function WindowsDesktopIcon() {
+  return (
+    <svg viewBox="0 0 80 80" role="img" aria-labelledby="kavelyo-windows-icon-title">
+      <title id="kavelyo-windows-icon-title">Ordinateur représentant la future application Kavelyo pour Windows</title>
+      <rect x="10" y="11" width="60" height="43" rx="5" fill="none" stroke="currentColor" strokeWidth="3" />
+      <path d="M31 67h18M36 54v13M44 54v13" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="3" />
+      <path d="m27 25 11-1.5v9H27v-7.5Zm13-1.8L53 21.5v11H40v-9.3ZM27 35h11v9L27 42.5V35Zm13 0h13v11l-13-1.8V35Z" fill="currentColor" opacity=".9" />
+    </svg>
+  );
+}
+
 export default function KavelyoDetail() {
   return (
     <>
@@ -284,6 +307,45 @@ export default function KavelyoDetail() {
           </div>
         </section>
 
+        <section className="rg-kavelyo__desktop" aria-labelledby="kavelyo-desktop-title">
+          <div className="rg-kavelyo__desktop-head">
+            <div>
+              <span className="rg-kavelyo__eyebrow">Applications Desktop</span>
+              <h2 id="kavelyo-desktop-title">Kavelyo bientôt disponible sur macOS et Windows</h2>
+            </div>
+            <span className="rg-kavelyo__desktop-version">Version 0.21.0 en validation</span>
+          </div>
+          <p className="rg-kavelyo__desktop-lead">
+            Retrouvez prochainement Kavelyo dans une application Desktop dédiée. Connectez-vous
+            avec votre compte habituel et accédez à vos espaces, projets et données synchronisées,
+            directement depuis votre ordinateur.
+          </p>
+          <div className="rg-kavelyo__desktop-grid">
+            <article className="rg-kavelyo__desktop-card">
+              <div className="rg-kavelyo__desktop-icon"><MacLaptopIcon /></div>
+              <div>
+                <span>Application de gestion de projet pour macOS</span>
+                <h3>macOS</h3>
+                <p>Bientôt disponible</p>
+              </div>
+              <button type="button" disabled>Téléchargement prochainement disponible</button>
+            </article>
+            <article className="rg-kavelyo__desktop-card">
+              <div className="rg-kavelyo__desktop-icon"><WindowsDesktopIcon /></div>
+              <div>
+                <span>Application de gestion de projet pour Windows</span>
+                <h3>Windows</h3>
+                <p>Bientôt disponible</p>
+              </div>
+              <button type="button" disabled>Téléchargement prochainement disponible</button>
+            </article>
+          </div>
+          <p className="rg-kavelyo__desktop-note">
+            Le logiciel de gestion de projet Kavelyo reste disponible en ligne pendant la validation
+            de ses futures applications Desktop. Aucun installateur non signé n’est proposé au téléchargement.
+          </p>
+        </section>
+
         <section className="rg-kavelyo__audience">
           <div>
             <span className="rg-kavelyo__eyebrow">Pour qui ?</span>
@@ -346,7 +408,8 @@ const css = `
 .rg-kavelyo__showcase,.rg-kavelyo__beyond,.rg-kavelyo__gallery{padding:90px 28px}.rg-kavelyo__section-head{max-width:820px;margin:0 auto 38px;text-align:center}.rg-kavelyo__section-head>p{max-width:680px;margin:16px auto 0;color:rgba(255,255,255,.62);font-size:17px;line-height:1.7}.rg-kavelyo__frame{margin:0;overflow:hidden;border:1px solid rgba(255,255,255,.13);border-radius:18px;background:#111936;box-shadow:0 30px 90px rgba(0,0,0,.3)}.rg-kavelyo__frame--large{max-width:1200px;aspect-ratio:16/8.8;margin:0 auto}.rg-kavelyo__hybrid{max-width:1200px;margin:0 auto;padding:90px 28px;display:grid;grid-template-columns:minmax(330px,.78fr) minmax(0,1.22fr);gap:54px;align-items:center;border-top:1px solid rgba(255,255,255,.09)}.rg-kavelyo__hybrid-copy>p{margin:18px 0 0;color:rgba(255,255,255,.64);font-size:17px;line-height:1.75}.rg-kavelyo__hybrid .rg-kavelyo__frame{aspect-ratio:16/9}.rg-kavelyo__mode-list{margin-top:28px;display:grid;gap:10px}.rg-kavelyo__mode-list article{padding:15px 0;display:grid;grid-template-columns:100px 1fr;gap:16px;border-bottom:1px solid rgba(255,255,255,.1)}.rg-kavelyo__mode-list strong{color:#fff;font-size:15px}.rg-kavelyo__mode-list span{color:rgba(255,255,255,.58);font-size:15px;line-height:1.5}
 .rg-kavelyo__capabilities{padding:90px max(28px,calc((100vw - 1120px)/2));background:#f5f7fb;color:#11182d}.rg-kavelyo__section-head--light>p{color:#5b667c}.rg-kavelyo__capability-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.rg-kavelyo__capability-grid article{padding:28px 24px;border:1px solid #dde2ed;border-radius:14px;background:#fff}.rg-kavelyo__capability-grid h3{margin:0 0 12px;font-size:20px}.rg-kavelyo__capability-grid p{margin:0;color:#5d687d;font-size:16px;line-height:1.65}.rg-kavelyo__beyond{background:linear-gradient(180deg,#0a1128,#070d20)}
 .rg-kavelyo__impact{max-width:1120px;margin:0 auto;padding:90px 28px;display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;border-top:1px solid rgba(255,255,255,.09)}.rg-kavelyo__impact>div:last-child>p{margin:0;color:rgba(255,255,255,.65);font-size:17px;line-height:1.75}.rg-kavelyo__impact-flow{margin-top:25px;display:flex;flex-wrap:wrap;gap:8px}.rg-kavelyo__impact-flow span,.rg-kavelyo__audience-list span{padding:10px 13px;border:1px solid rgba(62,125,255,.24);border-radius:999px;background:rgba(20,93,255,.09);color:#b8ceff;font-size:14px;font-weight:750}.rg-kavelyo__gallery{background:#0a1128}.rg-kavelyo__gallery-grid{max-width:1200px;margin:0 auto;display:grid;gap:18px}.rg-kavelyo__frame--wide{aspect-ratio:16/8.8}.rg-kavelyo__audience{max-width:1120px;margin:0 auto;padding:90px 28px;display:grid;grid-template-columns:.95fr 1.05fr;gap:70px;align-items:center}.rg-kavelyo__audience-list{display:flex;gap:9px;flex-wrap:wrap}.rg-kavelyo__pricing{padding:90px 28px;background:linear-gradient(180deg,#0a1128,#070d20)}.rg-kavelyo__pricing-head{max-width:1120px;margin:0 auto 38px}.rg-kavelyo__pricing-head>p{max-width:760px;margin:16px 0 0;color:rgba(255,255,255,.66);font-size:17px;line-height:1.7}.rg-kavelyo__pricing-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.rg-kavelyo__plan{position:relative;grid-column:span 4;padding:29px 24px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:#111936}.rg-kavelyo__plan:nth-child(n+4){grid-column:span 6}.rg-kavelyo__plan--featured{border-color:rgba(62,125,255,.72);box-shadow:0 24px 70px rgba(48,37,151,.22)}.rg-kavelyo__plan-label{width:max-content;margin-bottom:17px;padding:7px 9px;border-radius:999px;background:rgba(20,93,255,.2);color:#b8ceff;font-size:13px;font-weight:800}.rg-kavelyo__plan h3{margin:0;font-size:25px;letter-spacing:-.5px}.rg-kavelyo__plan-audience{min-height:76px;margin:12px 0 22px;color:rgba(255,255,255,.58);font-size:15px;line-height:1.6}.rg-kavelyo__plan-price{min-height:66px;display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap}.rg-kavelyo__plan-price strong{font-size:clamp(28px,3vw,38px);line-height:1}.rg-kavelyo__plan-price span{color:rgba(255,255,255,.5);font-size:14px}.rg-kavelyo__plan-annual{margin:9px 0 0;color:#ffbd7b;font-size:14px;font-weight:750}.rg-kavelyo__plan ul{margin:25px 0 28px;padding:20px 0 0;display:grid;gap:11px;border-top:1px solid rgba(255,255,255,.1);list-style:none}.rg-kavelyo__plan li{position:relative;padding-left:21px;color:rgba(255,255,255,.72);font-size:15px;line-height:1.45}.rg-kavelyo__plan li::before{content:"✓";position:absolute;left:0;color:#ff8a1f;font-weight:900}.rg-kavelyo__plan-cta{width:100%;margin-top:auto;text-align:center}.rg-kavelyo__pricing-notes{max-width:1200px;margin:18px auto 0;padding:21px 23px;border:1px solid rgba(255,138,31,.18);border-radius:14px;background:rgba(255,138,31,.05)}.rg-kavelyo__pricing-notes p{margin:0;color:rgba(255,255,255,.7);font-size:15px;line-height:1.65}.rg-kavelyo__pricing-notes p+p{margin-top:4px}.rg-kavelyo__pricing-notes small{display:block;margin-top:9px;color:rgba(255,255,255,.47);font-size:13px}.rg-kavelyo__cta{max-width:1120px;margin:28px auto 78px;padding:44px 38px;display:flex;align-items:center;justify-content:space-between;gap:45px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:#111936}.rg-kavelyo__cta>div{max-width:760px}.rg-kavelyo__cta h2{font-size:clamp(30px,4vw,46px)}.rg-kavelyo__cta p{margin:15px 0 0;color:rgba(255,255,255,.62);font-size:17px;line-height:1.65}.rg-kavelyo__cta>a{flex:0 0 auto}
+.rg-kavelyo__desktop{padding:90px max(28px,calc((100vw - 1120px)/2));background:linear-gradient(180deg,#0a1128 0%,#070d20 100%);border-top:1px solid rgba(255,255,255,.08)}.rg-kavelyo__desktop-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}.rg-kavelyo__desktop-head>div{max-width:760px}.rg-kavelyo__desktop h2{margin:12px 0 0;font-size:clamp(34px,4.5vw,54px);line-height:1.05;letter-spacing:-1.8px}.rg-kavelyo__desktop-version{flex:0 0 auto;padding:9px 12px;border:1px solid rgba(255,138,31,.28);border-radius:999px;background:rgba(255,138,31,.08);color:#ffbd7b;font-size:13px;font-weight:800}.rg-kavelyo__desktop-lead{max-width:820px;margin:24px 0 0;color:rgba(255,255,255,.67);font-size:17px;line-height:1.72}.rg-kavelyo__desktop-grid{margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.rg-kavelyo__desktop-card{min-height:310px;padding:28px;display:grid;grid-template-columns:82px minmax(0,1fr);grid-template-rows:1fr auto;gap:24px 22px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018))}.rg-kavelyo__desktop-icon{width:82px;height:82px;display:grid;place-items:center;border:1px solid rgba(62,125,255,.3);border-radius:18px;background:rgba(20,93,255,.1);color:#9ab9ff}.rg-kavelyo__desktop-icon svg{width:58px;height:58px;display:block}.rg-kavelyo__desktop-card>div:nth-child(2)>span{display:block;color:#78a6ff;font-size:12px;font-weight:800;line-height:1.45;text-transform:uppercase;letter-spacing:.7px}.rg-kavelyo__desktop-card h3{margin:10px 0 0;font-size:30px;letter-spacing:-.8px}.rg-kavelyo__desktop-card p{margin:7px 0 0;color:rgba(255,255,255,.62);font-size:15px}.rg-kavelyo__desktop-card button{grid-column:1/-1;width:100%;min-height:49px;padding:10px 16px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.045);color:rgba(255,255,255,.5);font:inherit;font-size:14px;font-weight:750;cursor:not-allowed}.rg-kavelyo__desktop-note{margin:20px 0 0;color:rgba(255,255,255,.48);font-size:14px;line-height:1.65}
 @media(max-width:980px){.rg-kavelyo__hero{grid-template-columns:1fr}.rg-kavelyo__hero-copy{max-width:760px}.rg-kavelyo__hero-visual{max-width:900px;transform:none}.rg-kavelyo__intro,.rg-kavelyo__impact,.rg-kavelyo__audience{grid-template-columns:1fr;gap:34px}.rg-kavelyo__hybrid{grid-template-columns:1fr}.rg-kavelyo__hybrid-copy{max-width:760px}.rg-kavelyo__capability-grid{grid-template-columns:1fr 1fr}.rg-kavelyo__plan,.rg-kavelyo__plan:nth-child(n+4){grid-column:span 6}.rg-kavelyo__cta{margin-inline:28px;align-items:flex-start;flex-direction:column}.rg-kavelyo__cta>a{align-self:stretch}}
-@media(max-width:680px){.rg-kavelyo{padding-top:88px}.rg-kavelyo__hero{padding:42px 16px 58px;gap:34px}.rg-kavelyo__back{margin-bottom:29px}.rg-kavelyo__brand{gap:12px}.rg-kavelyo__brand>img{width:54px;height:54px}.rg-kavelyo__hero h1{font-size:56px;letter-spacing:-3px}.rg-kavelyo__brand p{font-size:14px}.rg-kavelyo__hero h2{font-size:34px}.rg-kavelyo__hero-copy>p{font-size:16px}.rg-kavelyo__hero-actions{flex-direction:column}.rg-kavelyo__hero-actions a{width:100%}.rg-kavelyo__hero-visual,.rg-kavelyo__frame{border-radius:12px}.rg-kavelyo__intro{padding:58px 18px}.rg-kavelyo__showcase,.rg-kavelyo__beyond,.rg-kavelyo__gallery{padding:64px 16px}.rg-kavelyo__section-head{text-align:left}.rg-kavelyo__section-head>p{font-size:16px}.rg-kavelyo__hybrid{padding:64px 18px;gap:30px}.rg-kavelyo__mode-list article{grid-template-columns:1fr;gap:5px}.rg-kavelyo__capabilities{padding:64px 18px}.rg-kavelyo__capability-grid{grid-template-columns:1fr}.rg-kavelyo__impact,.rg-kavelyo__audience{padding:64px 18px}.rg-kavelyo__pricing{padding:64px 16px}.rg-kavelyo__plan,.rg-kavelyo__plan:nth-child(n+4){grid-column:span 12}.rg-kavelyo__plan-audience{min-height:0}.rg-kavelyo__cta{margin:22px 18px 58px;padding:30px 22px}.rg-kavelyo__cta>a{width:100%;text-align:center}}
+@media(max-width:680px){.rg-kavelyo{padding-top:88px}.rg-kavelyo__hero{padding:42px 16px 58px;gap:34px}.rg-kavelyo__back{margin-bottom:29px}.rg-kavelyo__brand{gap:12px}.rg-kavelyo__brand>img{width:54px;height:54px}.rg-kavelyo__hero h1{font-size:56px;letter-spacing:-3px}.rg-kavelyo__brand p{font-size:14px}.rg-kavelyo__hero h2{font-size:34px}.rg-kavelyo__hero-copy>p{font-size:16px}.rg-kavelyo__hero-actions{flex-direction:column}.rg-kavelyo__hero-actions a{width:100%}.rg-kavelyo__hero-visual,.rg-kavelyo__frame{border-radius:12px}.rg-kavelyo__intro{padding:58px 18px}.rg-kavelyo__showcase,.rg-kavelyo__beyond,.rg-kavelyo__gallery{padding:64px 16px}.rg-kavelyo__section-head{text-align:left}.rg-kavelyo__section-head>p{font-size:16px}.rg-kavelyo__hybrid{padding:64px 18px;gap:30px}.rg-kavelyo__mode-list article{grid-template-columns:1fr;gap:5px}.rg-kavelyo__capabilities{padding:64px 18px}.rg-kavelyo__capability-grid{grid-template-columns:1fr}.rg-kavelyo__impact,.rg-kavelyo__audience{padding:64px 18px}.rg-kavelyo__desktop{padding:64px 18px}.rg-kavelyo__desktop-head{align-items:flex-start;flex-direction:column;gap:18px}.rg-kavelyo__desktop-version{white-space:normal}.rg-kavelyo__desktop-grid{grid-template-columns:1fr}.rg-kavelyo__desktop-card{min-height:0;padding:22px;grid-template-columns:64px minmax(0,1fr);gap:20px 16px}.rg-kavelyo__desktop-icon{width:64px;height:64px;border-radius:14px}.rg-kavelyo__desktop-icon svg{width:46px;height:46px}.rg-kavelyo__desktop-card>div:nth-child(2)>span{font-size:10px;overflow-wrap:anywhere}.rg-kavelyo__desktop-card h3{font-size:26px}.rg-kavelyo__desktop-card button{white-space:normal}.rg-kavelyo__pricing{padding:64px 16px}.rg-kavelyo__plan,.rg-kavelyo__plan:nth-child(n+4){grid-column:span 12}.rg-kavelyo__plan-audience{min-height:0}.rg-kavelyo__cta{margin:22px 18px 58px;padding:30px 22px}.rg-kavelyo__cta>a{width:100%;text-align:center}}
 @media(prefers-reduced-motion:reduce){.rg-kavelyo *{scroll-behavior:auto!important;transition:none!important}.rg-kavelyo__hero-visual{transform:none}}
 `;
