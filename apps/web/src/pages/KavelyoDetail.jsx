@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import SEO from "../components/SEO.jsx";
 
 const KAVELYO_URL = "https://kavelyo.ronnagroup.net";
+const KAVELYO_TRIAL_URL = `${KAVELYO_URL}/?auth=1`;
 const KAVELYO_PRICING_URL = `${KAVELYO_URL}/?page=pricing`;
 const ASSETS = {
   logo: "/realisations/kavelyo/kavelyo-logo.png",
@@ -14,12 +15,18 @@ const ASSETS = {
 };
 
 const CAPABILITIES = [
-  { title: "Gestion complète des projets", text: "Plusieurs projets, charte, objectifs, livrables, jalons, calendrier, dépendances, risques, décisions, changements, budgets, projections et clôture." },
-  { title: "Agile, Scrum et Kanban", text: "Product backlog, epics, user stories, tâches, anomalies, sprints, Kanban, Refinement, Daily Scrum, Review, rétrospectives et historique." },
-  { title: "Collaboration sécurisée", text: "Comptes individuels, organisations, invitations, rôles, accès autorisés, attribution des tâches, commentaires, mentions, notifications et traçabilité." },
-  { title: "Gestion des fournisseurs", text: "Fiches fournisseurs, demandes de cotation, documents, contrats, évaluations, achats, livrables et suivi des engagements." },
-  { title: "Pilotage et décisions", text: "Tableaux de bord, progression, coûts, délais, charge des équipes, risques, chaîne d’impact et indicateurs d’utilisation." },
-  { title: "Personnalisation", text: "Logo et couleur par projet, champs personnalisables, vues tableau, liste, calendrier et planning sur ordinateur, tablette et mobile." }
+  { title: "Planification prédictive", text: "Structure WBS, jalons, dépendances, calendrier et diagramme de Gantt pour construire une trajectoire claire." },
+  { title: "Agile, Scrum et Kanban", text: "Backlog, epics, user stories, anomalies, sprints, tableaux Kanban et rituels Scrum réunis dans le même outil de gestion de projet." },
+  { title: "Automatisations sans code", text: "Créez des notifications, des actions de suivi et des changements de priorité sans développement spécifique." },
+  { title: "Recherche globale", text: "Retrouvez rapidement une activité, une décision, un risque ou une information à travers tous vos projets autorisés." },
+  { title: "Modifications groupées", text: "Actualisez en une seule opération le statut, la priorité, le responsable ou l’échéance de plusieurs activités." },
+  { title: "Activités structurées", text: "Sous-tâches, activités récurrentes, rappels et modèles de projets personnalisés accélèrent la préparation du travail." },
+  { title: "Tableaux de bord", text: "Composez des vues personnalisables pour suivre l’avancement, les délais, les charges et les indicateurs essentiels." },
+  { title: "Rapports et synthèses", text: "Générez des rapports PowerPoint, PDF et Excel, ainsi que des synthèses chiffrées planifiées." },
+  { title: "Budgets et risques", text: "La gestion des budgets et des risques reste reliée aux fournisseurs, achats, décisions et objectifs du projet." },
+  { title: "Collaboration sécurisée", text: "Comptes individuels, rôles et accès séparés par projet protègent les données de chaque équipe." },
+  { title: "Web responsive", text: "Une interface conçue pour travailler sur ordinateur comme sur mobile, directement depuis un navigateur." },
+  { title: "Français et anglais", text: "Kavelyo accompagne les équipes francophones et anglophones dans un environnement adapté à leur langue." }
 ];
 
 const AUDIENCES = [
@@ -107,10 +114,10 @@ export default function KavelyoDetail() {
   return (
     <>
       <SEO
-        title="Kavelyo — Logiciel SaaS de gestion de projet hybride | Ronna Group"
-        description="Découvrez Kavelyo, la plateforme SaaS de Ronna Group pour gérer projets, équipes, sprints, budgets, risques, fournisseurs et décisions dans un espace collaboratif sécurisé."
+        title="Kavelyo — Logiciel complet de gestion de projet | Ronna Group"
+        description="Découvrez Kavelyo, le logiciel de gestion de projet de Ronna Group : planning, Gantt, Scrum, automatisations, rapports, budgets, risques, fournisseurs et collaboration sécurisée."
         canonical="https://www.ronnagroup.net/realisations/kavelyo"
-        keywords="Kavelyo, logiciel de gestion de projet Côte d’Ivoire, outil de gestion de projet Afrique francophone, logiciel Scrum, gestion fournisseurs, gestion de projet hybride Agile et PMP, suivi de projet budget risques fournisseurs, logiciel chef de projet, Ronna Group"
+        keywords="Kavelyo, logiciel de gestion de projet, outil de gestion de projet, logiciel de gestion de projet en Afrique, project management software, gestion de projet Agile et Scrum, diagramme de Gantt, automatisation de projet, gestion des budgets et des risques, Ronna Group"
         image={ASSETS.home}
         type="website"
         structuredData={{
@@ -118,10 +125,10 @@ export default function KavelyoDetail() {
           "@type": "SoftwareApplication",
           name: "Kavelyo",
           applicationCategory: "BusinessApplication",
-          operatingSystem: "Web",
+          operatingSystem: "Web browser",
           url: KAVELYO_URL,
           image: "https://www.ronnagroup.net/realisations/kavelyo/kavelyo-accueil.jpg",
-          description: "Plateforme SaaS de gestion de projet hybride conçue par Ronna Group pour piloter projets, équipes, sprints, budgets, risques, fournisseurs et décisions.",
+          description: "Logiciel complet de gestion de projet édité par Ronna Group pour planifier, automatiser et piloter les projets prédictifs, Agile, Scrum et hybrides.",
           creator: { "@type": "Organization", name: "Ronna Group", url: "https://www.ronnagroup.net" },
           offers: { "@type": "AggregateOffer", lowPrice: "0", highPrice: "9000", priceCurrency: "XOF", offerCount: "5" }
         }}
@@ -136,16 +143,16 @@ export default function KavelyoDetail() {
               <img src={ASSETS.logo} alt="Logo officiel Kavelyo" width="72" height="72" />
               <div><h1>Kavelyo</h1><p>Du plan à l’impact.</p></div>
             </div>
-            <h2>Pilotez vos projets, vos équipes et vos décisions dans un même espace.</h2>
+            <h2>Le logiciel complet pour planifier, automatiser et piloter vos projets.</h2>
             <p>
-              Kavelyo est une plateforme SaaS de gestion de projet conçue par Ronna Group. Elle
-              réunit la planification prédictive, les méthodes Agile et Scrum, la collaboration
-              d’équipe, le suivi financier, les fournisseurs et le pilotage stratégique.
+              Kavelyo est le logiciel de gestion de projet de Ronna Group conçu pour planifier,
+              automatiser et piloter les projets prédictifs, Agile, Scrum et hybrides. Il centralise
+              les activités, sprints, équipes, budgets, risques, fournisseurs, décisions et rapports
+              dans un espace sécurisé accessible partout.
             </p>
             <div className="rg-kavelyo__hero-actions">
-              <a href={KAVELYO_URL} target="_blank" rel="noreferrer">Créer mon espace</a>
               <a href={KAVELYO_URL} target="_blank" rel="noreferrer">Découvrir Kavelyo</a>
-              <a href={KAVELYO_PRICING_URL} target="_blank" rel="noreferrer">Voir les offres</a>
+              <a href={KAVELYO_TRIAL_URL} target="_blank" rel="noreferrer">Essayer gratuitement pendant 30 jours</a>
             </div>
             <div className="rg-kavelyo__status"><i /> Disponible en ligne</div>
           </div>
@@ -168,24 +175,25 @@ export default function KavelyoDetail() {
           </div>
           <div className="rg-kavelyo__intro-copy">
             <p>
-              Kavelyo accompagne les chefs de projet et leurs équipes depuis le cadrage initial
-              jusqu’à la clôture. La plateforme permet de gérer plusieurs projets, d’organiser les
-              tâches, de construire un backlog, de préparer les sprints et de suivre les risques,
-              les coûts, les fournisseurs, les réunions et les décisions.
+              Disponible en application Web, Kavelyo accompagne les chefs de projet et leurs équipes
+              depuis le cadrage initial jusqu’à la clôture. Ce logiciel de gestion de projet en Afrique
+              répond aussi aux besoins d’équipes internationales à la recherche d’un project management
+              software accessible sur ordinateur et sur mobile.
             </p>
             <p>
               Chaque organisation peut créer son espace, inviter ses collaborateurs, attribuer
-              des rôles et suivre l’avancement en temps réel, en mode prédictif, Agile/Scrum ou
-              hybride. Chaque collaborateur dispose de son propre compte et de ses autorisations :
-              aucun membre ne partage le mot de passe du chef de projet.
+              des rôles et suivre l’avancement en temps réel. La gestion de projet Agile et Scrum,
+              le diagramme de Gantt, l’automatisation de projet et les tableaux de bord restent
+              connectés aux activités et aux objectifs. Chaque collaborateur dispose de son propre
+              compte et de ses autorisations.
             </p>
             <p>
-              Les couleurs, le logo et l’environnement de travail sont personnalisables par projet.
-              Les commentaires, mentions, notifications et résumés automatiques facilitent la
-              circulation de l’information dans un espace sécurisé.
+              Les rapports, commentaires, mentions, notifications et synthèses planifiées facilitent
+              la circulation de l’information. La gestion des budgets et des risques, des fournisseurs,
+              des achats et des décisions s’effectue dans un espace sécurisé et personnalisable.
             </p>
             <p className="rg-kavelyo__ownership">
-              Kavelyo est une solution conçue et développée par <a href="https://www.ronnagroup.net">Ronna Group</a>.
+              Kavelyo est un logiciel conçu, développé et édité par <a href="https://www.ronnagroup.net">Ronna Group</a>.
             </p>
           </div>
         </section>
@@ -216,7 +224,7 @@ export default function KavelyoDetail() {
               Les jalons, activités, user stories, responsabilités et décisions restent reliés.
             </p>
             <div className="rg-kavelyo__mode-list">
-              <article><strong>Prédictif</strong><span>Planning, dates, dépendances et jalons.</span></article>
+              <article><strong>Prédictif</strong><span>WBS, planning, diagramme de Gantt, dépendances et jalons.</span></article>
               <article><strong>Agile</strong><span>Backlog, sprints, Kanban et rituels Scrum.</span></article>
               <article><strong>Hybride</strong><span>Une trajectoire commune entre les deux approches.</span></article>
             </div>

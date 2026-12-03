@@ -45,6 +45,10 @@
       "destination": "/seo/realisations.html"
     },
     {
+      "source": "/realisations/kavelyo",
+      "destination": "/seo/kavelyo.html"
+    },
+    {
       "source": "/realisations/:slug",
       "destination": "/seo/realisation-detail.html"
     },

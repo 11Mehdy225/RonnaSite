@@ -14,6 +14,7 @@ const pages = [
   ["actualites", "Actualités numériques en Côte d’Ivoire | Ronna Group", "Conseils, projets et actualités sur le numérique, l’innovation et la transformation des organisations en Côte d’Ivoire."],
   ["actualite-detail", "Actualité numérique | Ronna Group", "Retrouvez les analyses, conseils et actualités de Ronna Group sur le numérique et l’innovation en Côte d’Ivoire."],
   ["realisations", "Réalisations digitales en Côte d’Ivoire | Ronna Group", "Découvrez les sites web, applications, plateformes et projets numériques réalisés par Ronna Group à Abidjan et en Côte d’Ivoire."],
+  ["kavelyo", "Kavelyo — Logiciel complet de gestion de projet | Ronna Group", "Découvrez Kavelyo, le logiciel de gestion de projet de Ronna Group : planning, Gantt, Scrum, automatisations, rapports, budgets, risques, fournisseurs et collaboration sécurisée."],
   ["realisation-detail", "Projet digital réalisé par Ronna Group", "Découvrez une réalisation de Ronna Group : site web, application ou solution numérique conçue pour répondre à un besoin concret."],
   ["fondation", "Fondation Ronna | Actions solidaires en Côte d’Ivoire", "Découvrez les actions de la Fondation Ronna en faveur de l’éducation, de la solidarité et de l’inclusion numérique en Côte d’Ivoire."],
   ["contact", "Contacter une agence digitale à Abidjan | Ronna Group", "Parlez de votre projet de site web, application, communication ou transformation digitale avec l’équipe Ronna Group à Abidjan."],
@@ -68,7 +69,13 @@ const seoDir = path.join(dist, "seo");
 fs.mkdirSync(seoDir, { recursive: true });
 
 for (const [slug, title, description] of pages) {
-  const canonicalSlug = slug === "actualite-detail" ? "actualites" : slug === "realisation-detail" ? "realisations" : slug;
+  const canonicalSlug = slug === "actualite-detail"
+    ? "actualites"
+    : slug === "realisation-detail"
+      ? "realisations"
+      : slug === "kavelyo"
+        ? "realisations/kavelyo"
+        : slug;
   const canonical = `${siteUrl}/${canonicalSlug}`;
   fs.writeFileSync(path.join(seoDir, `${slug}.html`), injectMeta(template, { title, description, canonical }));
 }
