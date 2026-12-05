@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { adminFetch } from "../../lib/adminApi.js";
+import { CardGridSkeleton } from "../../components/ui/Skeleton.jsx";
 
 function formatSize(bytes = 0) {
   if (bytes < 1024) return `${bytes} o`;
@@ -46,10 +47,10 @@ export default function AdminMedia() {
     <div style={styles.wrap}>
       <div style={styles.top}>
         <div><h1 style={styles.h1}>Médiathèque</h1><p style={styles.sub}>Images envoyées depuis l’administration.</p></div>
-        <button type="button" onClick={load} style={styles.button}>Actualiser</button>
+        <button type="button" onClick={load} style={styles.button} disabled={loading} aria-busy={loading}>{loading ? "Actualisation…" : "Actualiser"}</button>
       </div>
       {notice && <div style={styles.notice}>{notice}</div>}
-      {loading ? <div style={styles.card}>Chargement…</div> : (
+      {loading ? <CardGridSkeleton count={6} minHeight={250} /> : (
         <div style={styles.grid}>
           {items.map((item) => (
             <article key={item._id} style={styles.card}>

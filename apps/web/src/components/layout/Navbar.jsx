@@ -1,6 +1,7 @@
 import logo from "../../assets/brands/logoRG-optimized.png";
 import { Link, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { preloadRoute } from "../../app/routes.jsx";
 
 const NAV = [
   { label: "Le Groupe", to: "/groupe" },
@@ -16,6 +17,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const warmRoute = (to) => () => { preloadRoute(to); };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -45,7 +47,7 @@ export default function Navbar() {
       }}
     >
       <div style={styles.inner}>
-        <Link to="/" style={styles.brand} aria-label="Ronna Group - Accueil" onClick={() => setOpen(false)}>
+        <Link to="/" style={styles.brand} aria-label="Ronna Group - Accueil" onClick={() => setOpen(false)} onPointerEnter={warmRoute("/")} onFocus={warmRoute("/")}>
           <img src={logo} alt="Ronna Group" style={styles.logoImg} />
           <div style={styles.brandText}>
             <div style={styles.name}>RONNA GROUP</div>
@@ -61,6 +63,8 @@ export default function Navbar() {
               to={item.to}
               onClick={() => setOpen(false)}
               aria-current={location.pathname === item.to ? "page" : undefined}
+              onPointerEnter={warmRoute(item.to)}
+              onFocus={warmRoute(item.to)}
               style={{
                 ...styles.link,
                 ...(location.pathname === item.to ? styles.linkActive : null)
@@ -70,7 +74,7 @@ export default function Navbar() {
             </Link>
           ))}
 
-          <Link to="/devis-express" style={styles.cta} onClick={() => setOpen(false)}>
+          <Link to="/devis-express" style={styles.cta} onClick={() => setOpen(false)} onPointerEnter={warmRoute("/devis-express")} onFocus={warmRoute("/devis-express")}>
             Devis express
           </Link>
         </nav>
@@ -100,8 +104,8 @@ export default function Navbar() {
       </div>
 
       {/* Mobile dropdown */}
-      {open && (
-        <div style={styles.mobileWrap}>
+        <div className={`rg-mobile-nav${open ? " is-open" : ""}`} aria-hidden={!open}>
+          <div className="rg-mobile-nav__clip" style={styles.mobileWrap}>
           <div style={styles.mobileMenu}>
             {NAV.map((item) => (
               <Link
@@ -109,6 +113,9 @@ export default function Navbar() {
                 to={item.to}
                 onClick={() => setOpen(false)}
                 aria-current={location.pathname === item.to ? "page" : undefined}
+                tabIndex={open ? 0 : -1}
+                onPointerEnter={warmRoute(item.to)}
+                onFocus={warmRoute(item.to)}
                 style={{
                   ...styles.mobileLink,
                   ...(location.pathname === item.to ? styles.mobileLinkActive : null)
@@ -117,12 +124,12 @@ export default function Navbar() {
                 {item.label}
               </Link>
             ))}
-            <Link to="/devis-express" style={styles.mobileCta} onClick={() => setOpen(false)}>
+            <Link to="/devis-express" style={styles.mobileCta} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>
               Estimer mon projet
             </Link>
           </div>
         </div>
-      )}
+        </div>
     </header>
   );
 }
@@ -134,7 +141,7 @@ const styles = {
     left: 0,
     right: 0,
     zIndex: 50,
-    transition: "background .18s ease, border-color .18s ease, backdrop-filter .18s ease"
+    transition: "background var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease), backdrop-filter var(--motion-fast) var(--motion-ease)"
   },
   inner: {
     maxWidth: 1200,
@@ -211,7 +218,7 @@ const styles = {
     background: "rgba(255,255,255,.86)",
     display: "block",
     borderRadius: 999,
-    transition: "transform .18s ease, opacity .18s ease"
+    transition: "transform var(--motion-fast) var(--motion-ease), opacity var(--motion-fast) var(--motion-ease)"
   },
 
   mobileWrap: {

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { CardGridSkeleton } from "../ui/Skeleton.jsx";
 
 const STATUS = ["NEW", "CONTACTED", "IN_PROGRESS", "DONE"];
 const STATUS_LABELS = { NEW: "Nouvelle", CONTACTED: "Contactée", IN_PROGRESS: "En cours", DONE: "Terminée" };
@@ -171,7 +172,7 @@ const onLogout = async () => {
         </div>
       </div>
 
-      {loading && <div style={styles.state}>Chargement…</div>}
+      {loading && <CardGridSkeleton count={6} minHeight={120} />}
       {!loading && err && <div style={{ ...styles.state, ...styles.stateErr }}>{err}</div>}
 
       {!loading && !err && (

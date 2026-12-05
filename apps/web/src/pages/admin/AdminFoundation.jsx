@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, useCallback } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { CardGridSkeleton } from "../../components/ui/Skeleton.jsx";
 
 async function readJson(res) {
   const text = await res.text().catch(() => "");
@@ -151,7 +152,7 @@ export default function AdminFoundation() {
       )}
 
       {loading ? (
-        <div style={styles.card}>Chargement…</div>
+        <CardGridSkeleton count={5} minHeight={130} />
       ) : items.length === 0 ? (
         <div style={styles.card}>Aucun élément.</div>
       ) : (

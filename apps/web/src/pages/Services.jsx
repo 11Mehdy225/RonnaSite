@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import s1 from "../assets/brands/services/ronnastudio.jpg";
 import s2 from "../assets/brands/services/web.PNG";
@@ -9,6 +9,7 @@ import s6 from "../assets/brands/services/sec.PNG";
 import s7 from "../assets/brands/services/digital.PNG";
 import s8 from "../assets/brands/services/cons-optimized.jpg";
 import SEO from "../components/SEO.jsx";
+import { usePresence } from "../hooks/usePresence.js";
 
 const SERVICES = [
   {
@@ -90,22 +91,34 @@ function ServiceCard({ item, onOpen }) {
   );
 }
 
-function ServiceModal({ item, onClose }) {
+function ServiceModal({ item, open, onClose }) {
   const navigate = useNavigate();
-  if (!item) return null;
+  const { mounted, active } = usePresence(open);
+  const closeRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    closeRef.current?.focus();
+    const onKeyDown = (event) => { if (event.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose, open]);
+
+  if (!mounted || !item) return null;
+  const current = item;
   return (
-    <div style={styles.overlay} role="dialog" aria-modal="true" aria-label={`Détails de ${item.title}`} onClick={onClose}>
-      <div style={styles.modal} onClick={(event) => event.stopPropagation()}>
+    <div className={`rg-modal-layer${active ? " is-open" : ""}`} style={styles.overlay} role="dialog" aria-modal="true" aria-label={`Détails de ${current.title}`} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+      <div className="rg-modal-card" style={styles.modal}>
         <div style={styles.modalTop}>
-          <div><div style={styles.kicker}>{item.category}</div><h2 style={styles.modalTitle}>{item.title}</h2></div>
-          <button type="button" onClick={onClose} style={styles.closeBtn} aria-label="Fermer">×</button>
+          <div><div style={styles.kicker}>{current.category}</div><h2 style={styles.modalTitle}>{current.title}</h2></div>
+          <button ref={closeRef} type="button" onClick={onClose} style={styles.closeBtn} aria-label="Fermer">×</button>
         </div>
-        <p style={styles.modalPromise}>{item.promise}</p>
-        <p style={styles.desc}>{item.description}</p>
+        <p style={styles.modalPromise}>{current.promise}</p>
+        <p style={styles.desc}>{current.description}</p>
         <strong style={styles.smallTitle}>Ce que nous pouvons prendre en charge</strong>
-        <ul style={styles.bullets}>{item.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
-        <p style={styles.ideal}><strong>Idéal pour :</strong> {item.idealFor}</p>
-        <button type="button" style={styles.modalCta} onClick={() => navigate(`/contact?service=${item.code}&subject=${encodeURIComponent(`Demande — ${item.title}`)}`)}>{item.cta} →</button>
+        <ul style={styles.bullets}>{current.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+        <p style={styles.ideal}><strong>Idéal pour :</strong> {current.idealFor}</p>
+        <button type="button" style={styles.modalCta} onClick={() => navigate(`/contact?service=${current.code}&subject=${encodeURIComponent(`Demande — ${current.title}`)}`)}>{current.cta} →</button>
       </div>
     </div>
   );
@@ -113,6 +126,11 @@ function ServiceModal({ item, onClose }) {
 
 export default function Services() {
   const [activeService, setActiveService] = useState(null);
+  const [serviceOpen, setServiceOpen] = useState(false);
+  const openService = (item) => {
+    setActiveService(item);
+    setServiceOpen(true);
+  };
   return (
     <>
       <SEO title="Services numériques à Abidjan" description="Sites web, applications, communication digitale, production média, audit, sécurité, formation et conseil pour les entreprises en Côte d’Ivoire." canonical="https://www.ronnagroup.net/services" />
@@ -129,14 +147,14 @@ export default function Services() {
         </header>
 
         <section style={styles.section}>
-          <div style={styles.list} className="rg-services-compact-grid">{SERVICES.map((item) => <ServiceCard key={item.id} item={item} onOpen={setActiveService} />)}</div>
+          <div style={styles.list} className="rg-services-compact-grid">{SERVICES.map((item) => <ServiceCard key={item.id} item={item} onOpen={openService} />)}</div>
         </section>
 
         <section style={styles.finalCta}>
           <div><div style={styles.heroKicker}>Vous hésitez entre plusieurs services ?</div><h2 style={styles.finalTitle}>Décrivez simplement votre besoin</h2><p style={styles.heroText}>Nous vous aiderons à identifier le bon point de départ et à cadrer la suite.</p></div>
           <Link to="/contact" style={styles.finalLink}>Parler à l’équipe →</Link>
         </section>
-        <ServiceModal item={activeService} onClose={() => setActiveService(null)} />
+        <ServiceModal item={activeService} open={serviceOpen} onClose={() => setServiceOpen(false)} />
       </main>
     </>
   );

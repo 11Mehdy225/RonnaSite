@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
 import { apiUrl } from "../lib/api.js";
+import { cachedRequest } from "../lib/requestCache.js";
 
 const CATEGORIES = [
   { value: "COMMUNIQUE", label: "Communiqués" },
@@ -70,9 +71,12 @@ export default function Actualites() {
       setLoading(true);
       setError("");
       try {
-        const response = await fetch(apiUrl(`/api/news?${query}`));
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok || data?.ok === false) throw new Error(data?.message || "Le contenu est momentanément indisponible.");
+        const data = await cachedRequest(`public:news:${query}:${reloadKey}`, async () => {
+          const response = await fetch(apiUrl(`/api/news?${query}`));
+          const payload = await response.json().catch(() => ({}));
+          if (!response.ok || payload?.ok === false) throw new Error(payload?.message || "Le contenu est momentanément indisponible.");
+          return payload;
+        }, { ttl: 45_000 });
         if (cancelled) return;
 
         const nextItems = data.items || [];
@@ -98,7 +102,6 @@ export default function Actualites() {
   function changeCategory(category) {
     setActiveCategory(category);
     setPage(1);
-    setItems([]);
   }
 
   const visibleCategories = CATEGORIES.filter((category) => availableCategories.includes(category.value));
@@ -139,7 +142,7 @@ export default function Actualites() {
           </div>
         </header>
 
-        <section className="rg-news__content">
+        <section className="rg-news__content" aria-busy={loading}>
           {error && (
             <div className="rg-news__state">
               <span>Contenu indisponible</span>
@@ -202,7 +205,7 @@ export default function Actualites() {
 
               {canLoadMore && (
                 <div className="rg-news__more">
-                  <button onClick={() => setPage((current) => current + 1)}>
+                  <button onClick={() => setPage((current) => current + 1)} disabled={loading} aria-busy={loading}>
                     {loading ? "Chargement…" : "Afficher plus d’actualités"}
                   </button>
                 </div>

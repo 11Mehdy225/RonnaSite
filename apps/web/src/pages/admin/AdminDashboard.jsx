@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { CardGridSkeleton } from "../../components/ui/Skeleton.jsx";
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState({ quotes: 0, news: 0, projects: 0, foundation: 0 });
@@ -58,7 +59,7 @@ export default function AdminDashboard() {
       <div style={styles.sub}>Vue d’ensemble et accès rapide.</div>
 
       {loading ? (
-        <div style={styles.card}>Chargement…</div>
+        <CardGridSkeleton count={8} minHeight={92} />
       ) : (
         <div style={styles.grid}>
           <Kpi title="Demandes de devis" value={stats.quotes} to="/admin/quotes" />

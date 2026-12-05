@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { apiUrl } from "../../lib/api.js";
+import { PageSkeleton } from "../ui/Skeleton.jsx";
 
 export default function RequireAdmin({ children }) {
   const nav = useNavigate();
@@ -40,7 +41,7 @@ export default function RequireAdmin({ children }) {
     };
   }, [nav, loc.pathname]);
 
-  if (ok === null) return <div style={{ padding: 24 }}>Chargement…</div>;
+  if (ok === null) return <PageSkeleton admin />;
   if (ok === false) return null;
 
   return children;

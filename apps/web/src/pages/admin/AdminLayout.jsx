@@ -1,6 +1,7 @@
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { adminLogout } from "../../lib/adminApi.js";
+import { preloadRoute } from "../../app/routes.jsx";
 
 
 
@@ -18,8 +19,10 @@ const NAV = [
 
 export default function AdminLayout() {
   const nav = useNavigate();
+  const location = useLocation();
   const [me, setMe] = useState(null); // {sub,email,role}
   const [loadingMe, setLoadingMe] = useState(true);
+  const [loggingOut, setLoggingOut] = useState(false);
 
   const goSite = () => nav("/", { replace: true });
 
@@ -63,6 +66,8 @@ export default function AdminLayout() {
   
   
   const logout = async () => {
+  if (loggingOut) return;
+  setLoggingOut(true);
   try { await adminLogout(); } catch (err){console.log(err)}
   nav("/admin/login", { replace: true });
 };
@@ -107,8 +112,8 @@ export default function AdminLayout() {
             Voir le site
           </button>
 
-          <button type="button" style={styles.btnDanger} onClick={logout}>
-            Déconnexion
+          <button type="button" style={styles.btnDanger} onClick={logout} disabled={loggingOut} aria-busy={loggingOut}>
+            {loggingOut ? "Déconnexion…" : "Déconnexion"}
           </button>
 
           <div style={styles.small}>
@@ -126,7 +131,9 @@ export default function AdminLayout() {
 
       <div className="rgAdminRight" style={styles.right}>
         <main className="rgAdminMain" style={styles.main}>
-          <Outlet />
+          <div className="rg-route-frame" key={location.pathname}>
+            <Outlet />
+          </div>
         </main>
       </div>
 
@@ -195,6 +202,8 @@ function NavItem({ to, label }) {
     <NavLink
       to={to}
       className="rgAdminLink"
+      onPointerEnter={() => preloadRoute(to)}
+      onFocus={() => preloadRoute(to)}
       style={({ isActive }) => ({
         ...styles.link,
         ...(isActive ? styles.linkActive : null),

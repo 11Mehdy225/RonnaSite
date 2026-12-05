@@ -1,7 +1,27 @@
 import DOMPurify from "dompurify";
+import { useEffect, useRef } from "react";
+import { usePresence } from "../../hooks/usePresence.js";
 
 export default function ContentPreview({ open, onClose, type, data }) {
-  if (!open) return null;
+  const { mounted, active } = usePresence(open);
+  const closeRef = useRef(null);
+  const previousFocus = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    previousFocus.current = document.activeElement;
+    closeRef.current?.focus();
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      previousFocus.current?.focus?.();
+    };
+  }, [onClose, open]);
+
+  if (!mounted) return null;
   const title = data.title || "Sans titre";
   const summary = data.excerpt || data.short || "";
   const content = data.content || data.details || "";
@@ -9,11 +29,11 @@ export default function ContentPreview({ open, onClose, type, data }) {
   const isHtml = /<[a-z][\s\S]*>/i.test(content);
 
   return (
-    <div style={styles.overlay} role="dialog" aria-modal="true" aria-label="Aperçu du contenu">
-      <div style={styles.modal}>
+    <div className={`rg-modal-layer${active ? " is-open" : ""}`} style={styles.overlay} role="dialog" aria-modal="true" aria-label="Aperçu du contenu" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+      <div className="rg-modal-card" style={styles.modal}>
         <div style={styles.top}>
           <div><strong>Aperçu avant publication</strong><div style={styles.meta}>{type}</div></div>
-          <button type="button" onClick={onClose} style={styles.close}>Fermer</button>
+          <button ref={closeRef} type="button" onClick={onClose} style={styles.close}>Fermer</button>
         </div>
         <article style={styles.article}>
           <span style={styles.category}>{data.category || (data.published ? "Publié" : "Brouillon")}</span>

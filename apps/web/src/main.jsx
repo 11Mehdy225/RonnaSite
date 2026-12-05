@@ -9,7 +9,7 @@ import ErrorBoundary from "./components/utils/ErrorBoundary.jsx";
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
       <HelmetProvider>
-    <BrowserRouter>
+    <BrowserRouter future={{ v7_startTransition: true }}>
       <ErrorBoundary><App /></ErrorBoundary>
     </BrowserRouter>
     </HelmetProvider>

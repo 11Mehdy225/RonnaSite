@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import DOMPurify from "dompurify";
 import SEO from "../components/SEO.jsx";
+import { Skeleton } from "../components/ui/Skeleton.jsx";
+import { cachedRequest } from "../lib/requestCache.js";
 
 function RichProjectContent({ content }) {
   const value = String(content || "").trim();
@@ -62,9 +64,12 @@ export default function RealisationDetail() {
       setLoading(true);
       setErr(null);
       try {
-        const res = await fetch(`/api/projects/slug/${encodeURIComponent(slug)}`);
-        const json = await res.json().catch(() => ({}));
-        if (!res.ok || json?.ok === false) throw new Error(json?.message || "Erreur chargement projet");
+        const json = await cachedRequest(`public:project-detail:${slug}`, async () => {
+          const res = await fetch(`/api/projects/slug/${encodeURIComponent(slug)}`);
+          const payload = await res.json().catch(() => ({}));
+          if (!res.ok || payload?.ok === false) throw new Error(payload?.message || "Erreur chargement projet");
+          return payload;
+        }, { ttl: 60_000 });
         if (!cancelled) setItem(json.item);
       } catch (e) {
         if (!cancelled) setErr(e?.message || "Erreur réseau");
@@ -106,7 +111,12 @@ export default function RealisationDetail() {
           ← Retour
         </button>
 
-        {loading && <div style={styles.card}>Chargement…</div>}
+        {loading && <div style={{ ...styles.card, minHeight: 520 }} role="status" aria-label="Chargement de la réalisation">
+          <Skeleton style={{ width: 110, height: 14 }} />
+          <Skeleton style={{ width: "76%", height: 56, marginTop: 20 }} />
+          <Skeleton style={{ width: "90%", height: 18, marginTop: 18 }} />
+          <Skeleton style={{ width: "100%", height: 280, marginTop: 24 }} />
+        </div>}
         {!loading && err && <div style={styles.card}>Introuvable — {err}</div>}
 
         {!loading && !err && item && (

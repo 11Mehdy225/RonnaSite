@@ -305,6 +305,7 @@
 
 import { useEffect, useMemo, useState, useCallback } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { TableSkeleton } from "../../components/ui/Skeleton.jsx";
 
 const STATUS_OPTIONS = [
   { value: "ALL", label: "Tous" },
@@ -447,7 +448,7 @@ const api = useCallback(
           </select>
         </div>
 
-        <button type="button" style={styles.btnGhost} onClick={load} disabled={loading}>
+        <button type="button" style={styles.btnGhost} onClick={load} disabled={loading} aria-busy={loading}>
           {loading ? "Chargement…" : "Rafraîchir"}
         </button>
       </div>
@@ -460,7 +461,7 @@ const api = useCallback(
 
       <div className="rgAdminProjectsCard" style={styles.card}>
         {loading ? (
-          <div style={styles.empty}>Chargement des réalisations…</div>
+          <TableSkeleton rows={6} columns={4} />
         ) : items.length === 0 ? (
           <div style={styles.empty}>Aucune réalisation pour ce filtre.</div>
         ) : (

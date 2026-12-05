@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import SEO from "../components/SEO";
 import { apiUrl } from "../lib/api.js";
+import { cachedRequest } from "../lib/requestCache.js";
 
 const METHOD = [
   { number: "01", title: "Comprendre", text: "Clarifier le besoin, les usages et les objectifs du projet." },
@@ -159,11 +160,12 @@ export default function Realisations() {
       setLoading(true);
       setError("");
       try {
-        const response = await fetch(apiUrl("/api/projects?limit=20&page=1"));
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok || data?.ok === false) {
-          throw new Error(data?.message || "Les réalisations sont momentanément indisponibles.");
-        }
+        const data = await cachedRequest(`public:projects:${reloadKey}`, async () => {
+          const response = await fetch(apiUrl("/api/projects?limit=20&page=1"));
+          const payload = await response.json().catch(() => ({}));
+          if (!response.ok || payload?.ok === false) throw new Error(payload?.message || "Les réalisations sont momentanément indisponibles.");
+          return payload;
+        }, { ttl: 60_000 });
         if (!cancelled) {
           const projects = [...(data.items || [])]
             .filter((project) => project.slug !== "application-gestion-de-caisse-restaurant")
@@ -216,7 +218,7 @@ export default function Realisations() {
           </div>
         </header>
 
-        <section className="rg-work__portfolio" aria-label="Nos réalisations">
+        <section className="rg-work__portfolio" aria-label="Nos réalisations" aria-busy={loading}>
           {loading && (
             <div className="rg-work__loading" aria-label="Chargement des réalisations">
               <div /><div />

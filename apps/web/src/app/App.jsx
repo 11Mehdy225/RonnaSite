@@ -1,4 +1,4 @@
-import { Suspense, lazy } from "react";
+import { Suspense, lazy, useEffect } from "react";
 import { Routes, Route ,useLocation} from "react-router-dom";
 import { routes } from "./routes.jsx";
 import Footer from "../components/layout/Footer.jsx";
@@ -7,6 +7,8 @@ import ScrollToTop from "../components/utils/ScrollToTop.jsx";
 import { Helmet } from "react-helmet-async";
 import DataVortexBackground from "../components/background/DataVortexBackground.jsx";
 import AnalyticsTracker from "../components/utils/AnalyticsTracker.jsx";
+import { PageSkeleton } from "../components/ui/Skeleton.jsx";
+import { preloadLikelyRoutes } from "./routes.jsx";
 
 const MentionsLegales = lazy(() => import("../pages/MentionsLegales.jsx"));
 const NotFound = lazy(() => import("../pages/NotFound.jsx"));
@@ -38,8 +40,15 @@ function renderRoutes(list, parentKey = "") {
 }
 
 export default function App() {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const { pathname } = location;
   const isAdmin = pathname.startsWith("/admin");
+
+  useEffect(() => {
+    const cancel = preloadLikelyRoutes(pathname);
+    return cancel;
+  }, [pathname]);
+
   return (
     <div className={isAdmin ? "rgAdminApp" : "rgPublicShell"}>
     <Helmet>
@@ -56,12 +65,14 @@ export default function App() {
       {/* <Navbar /> */}
       <ScrollToTop />
       <AnalyticsTracker />
-      <Suspense fallback={<div className="rg-page-loader" role="status">Chargement…</div>}>
-        <Routes>
-          <Route path="/mentions-legales" element={<MentionsLegales />} />
-          {renderRoutes(routes)}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+      <Suspense fallback={<PageSkeleton admin={isAdmin} />}>
+        <div className="rg-route-frame" key={isAdmin ? "admin-shell" : location.pathname}>
+          <Routes>
+            <Route path="/mentions-legales" element={<MentionsLegales />} />
+            {renderRoutes(routes)}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </div>
       </Suspense>
       {!isAdmin && <Footer />}
     </div>

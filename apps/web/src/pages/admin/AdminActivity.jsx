@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { adminFetch } from "../../lib/adminApi.js";
+import { CardGridSkeleton } from "../../components/ui/Skeleton.jsx";
 
 const LABELS = { CREATE: "Création", UPDATE: "Modification", DELETE: "Suppression", UPLOAD: "Envoi de média", CHANGE_PASSWORD: "Mot de passe modifié" };
 
@@ -20,9 +21,9 @@ export default function AdminActivity() {
 
   return (
     <div style={styles.wrap}>
-      <div style={styles.top}><div><h1 style={styles.h1}>Historique</h1><p style={styles.sub}>Dernières actions effectuées dans l’administration.</p></div><button style={styles.button} onClick={load}>Actualiser</button></div>
+      <div style={styles.top}><div><h1 style={styles.h1}>Historique</h1><p style={styles.sub}>Dernières actions effectuées dans l’administration.</p></div><button style={styles.button} onClick={load} disabled={loading} aria-busy={loading}>{loading ? "Actualisation…" : "Actualiser"}</button></div>
       <div style={styles.list}>
-        {loading ? <div style={styles.row}>Chargement…</div> : items.map((item) => (
+        {loading ? <CardGridSkeleton count={6} minHeight={82} /> : items.map((item) => (
           <div key={item._id} style={styles.row}>
             <div><strong>{LABELS[item.action] || item.action}</strong> · {item.entity}</div>
             <div style={styles.detail}>{item.details?.title || item.details?.filename || item.entityId}</div>

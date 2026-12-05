@@ -207,6 +207,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { CardGridSkeleton } from "../../components/ui/Skeleton.jsx";
 
 const STATUS_OPTIONS = [
   { value: "ALL", label: "Tous" },
@@ -284,8 +285,8 @@ export default function AdminNews() {
             ))}
           </select>
 
-          <button type="button" style={styles.btnGhost} onClick={load}>
-            Rafraîchir
+          <button type="button" style={styles.btnGhost} onClick={load} disabled={loading} aria-busy={loading}>
+            {loading ? "Actualisation…" : "Rafraîchir"}
           </button>
 
           <Link to="/admin/news/new" style={styles.btn}>
@@ -294,7 +295,7 @@ export default function AdminNews() {
         </div>
       </div>
 
-      {loading && <div style={styles.state}>Chargement…</div>}
+      {loading && <CardGridSkeleton count={5} minHeight={112} />}
       {!loading && err && <div style={{ ...styles.state, ...styles.stateErr }}>{err}</div>}
 
       {!loading && !err && (

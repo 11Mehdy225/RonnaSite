@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import ImageUploader from "../../components/admin/ImageUploader.jsx";
+import { CardGridSkeleton } from "../../components/ui/Skeleton.jsx";
 import {
   createTeamMember,
   deleteTeamMember,
@@ -96,7 +97,7 @@ function CeoBlock() {
     }
   };
 
-  if (loading) return <div style={s.state}>Chargement…</div>;
+  if (loading) return <CardGridSkeleton count={3} minHeight={180} />;
 
   return (
     <div style={s.card}>
@@ -206,7 +207,7 @@ function TeamBlock() {
         {notice && <Notice notice={notice} />}
 
         {loading ? (
-          <div style={s.state}>Chargement…</div>
+          <CardGridSkeleton count={3} minHeight={180} />
         ) : items.length === 0 ? (
           <div style={s.empty}>Aucun membre.</div>
         ) : (
@@ -325,7 +326,7 @@ function VideoBlock() {
     }
   };
 
-  if (loading) return <div style={s.state}>Chargement…</div>;
+  if (loading) return <CardGridSkeleton count={3} minHeight={180} />;
 
   return (
     <div style={s.card}>
@@ -386,7 +387,7 @@ function AboutBlock() {
     }
   };
 
-  if (loading) return <div style={s.state}>Chargement…</div>;
+  if (loading) return <CardGridSkeleton count={3} minHeight={180} />;
 
   return (
     <div style={s.card}>

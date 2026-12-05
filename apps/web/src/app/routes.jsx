@@ -1,41 +1,86 @@
 import { lazy } from "react";
 import { Navigate } from "react-router-dom";
 
-const Home = lazy(() => import("../pages/Home.jsx"));
-const Contact = lazy(() => import("../pages/Contact.jsx"));
-const Groupe = lazy(() => import("../pages/Groupe.jsx"));
-const Services = lazy(() => import("../pages/Services.jsx"));
-const Realisations = lazy(() => import("../pages/Realisations.jsx"));
-const Actualites = lazy(() => import("../pages/Actualites.jsx"));
+const loaders = {
+  "/": () => import("../pages/Home.jsx"),
+  "/contact": () => import("../pages/Contact.jsx"),
+  "/groupe": () => import("../pages/Groupe.jsx"),
+  "/services": () => import("../pages/Services.jsx"),
+  "/realisations": () => import("../pages/Realisations.jsx"),
+  "/actualites": () => import("../pages/Actualites.jsx"),
+  "/outils": () => import("../pages/Outils.jsx"),
+  "/fondation": () => import("../pages/Fondation.jsx"),
+  "/devis-express": () => import("../pages/DevisExpress.jsx"),
+  "/admin": () => import("../pages/admin/AdminDashboard.jsx"),
+  "/admin/news": () => import("../pages/admin/AdminNews.jsx"),
+  "/admin/projects": () => import("../pages/admin/AdminProjects.jsx"),
+  "/admin/foundation": () => import("../pages/admin/AdminFoundation.jsx"),
+  "/admin/media": () => import("../pages/admin/AdminMedia.jsx"),
+  "/admin/activity": () => import("../pages/admin/AdminActivity.jsx"),
+  "/admin/analytics": () => import("../pages/admin/AdminAnalytics.jsx"),
+  "/admin/settings": () => import("../pages/admin/AdminSettings.jsx"),
+};
+
+export function preloadRoute(pathname) {
+  const normalized = pathname !== "/" ? pathname.replace(/\/$/, "") : pathname;
+  const loader = loaders[normalized] || Object.entries(loaders)
+    .find(([path]) => path !== "/" && normalized.startsWith(`${path}/`))?.[1];
+  return loader ? loader() : Promise.resolve();
+}
+
+export function preloadLikelyRoutes(pathname) {
+  const candidates = pathname.startsWith("/admin")
+    ? ["/admin", "/admin/news", "/admin/projects"]
+    : ["/services", "/realisations", "/contact"];
+  let cancelled = false;
+  const run = () => {
+    if (!cancelled) candidates.filter((path) => path !== pathname).forEach((path) => preloadRoute(path));
+  };
+  const id = "requestIdleCallback" in window
+    ? window.requestIdleCallback(run, { timeout: 1800 })
+    : window.setTimeout(run, 900);
+  return () => {
+    cancelled = true;
+    if ("cancelIdleCallback" in window) window.cancelIdleCallback(id);
+    else window.clearTimeout(id);
+  };
+}
+
+const Home = lazy(loaders["/"]);
+const Contact = lazy(loaders["/contact"]);
+const Groupe = lazy(loaders["/groupe"]);
+const Services = lazy(loaders["/services"]);
+const Realisations = lazy(loaders["/realisations"]);
+const Actualites = lazy(loaders["/actualites"]);
 const ActualiteDetail = lazy(() => import("../pages/ActualiteDetail.jsx"));
-const Fondation = lazy(() => import("../pages/Fondation.jsx"));
+const Fondation = lazy(loaders["/fondation"]);
 const RealisationDetail = lazy(() => import("../pages/RealisationDetail.jsx"));
 const GboroDetail = lazy(() => import("../pages/GboroDetail.jsx"));
 const KavelyoDetail = lazy(() => import("../pages/KavelyoDetail.jsx"));
 const AuditExpress = lazy(() => import("../pages/AuditExpress.jsx"));
-const DevisExpress = lazy(() => import("../pages/DevisExpress.jsx"));
+const DevisExpress = lazy(loaders["/devis-express"]);
 const CahierDesCharges = lazy(() => import("../pages/CahierDesCharges.jsx"));
 const DiagnosticVisibilite = lazy(() => import("../pages/DiagnosticVisibilite.jsx"));
 const CalculateurROI = lazy(() => import("../pages/CalculateurROI.jsx"));
 const PlanTransformation = lazy(() => import("../pages/PlanTransformation.jsx"));
-const Outils = lazy(() => import("../pages/Outils.jsx"));
+const Outils = lazy(loaders["/outils"]);
 const SeoServiceLanding = lazy(() => import("../pages/SeoServiceLanding.jsx"));
 
 const AdminLogin = lazy(() => import("../components/admin/AdminLogin.jsx"));
 const AdminQuotes = lazy(() => import("../components/admin/AdminQuotes.jsx"));
 const RequireAdmin = lazy(() => import("../components/admin/RequireAdmin.jsx"));
 const AdminLayout = lazy(() => import("../pages/admin/AdminLayout.jsx"));
-const AdminNews = lazy(() => import("../pages/admin/AdminNews.jsx"));
+const AdminNews = lazy(loaders["/admin/news"]);
 const AdminNewsForm = lazy(() => import("../pages/admin/AdminNewsForm.jsx"));
-const AdminProjects = lazy(() => import("../pages/admin/AdminProjects.jsx"));
-const AdminFoundation = lazy(() => import("../pages/admin/AdminFoundation.jsx"));
-const AdminDashboard = lazy(() => import("../pages/admin/AdminDashboard.jsx"));
+const AdminProjects = lazy(loaders["/admin/projects"]);
+const AdminFoundation = lazy(loaders["/admin/foundation"]);
+const AdminDashboard = lazy(loaders["/admin"]);
 const AdminProjectsForm = lazy(() => import("../pages/admin/AdminProjectsForm.jsx"));
 const AdminFoundationForm = lazy(() => import("../pages/admin/AdminFoundationForm.jsx"));
-const AdminSettings = lazy(() => import("../pages/admin/AdminSettings.jsx"));
-const AdminMedia = lazy(() => import("../pages/admin/AdminMedia.jsx"));
-const AdminActivity = lazy(() => import("../pages/admin/AdminActivity.jsx"));
-const AdminAnalytics = lazy(() => import("../pages/admin/AdminAnalytics.jsx"));
+const AdminSettings = lazy(loaders["/admin/settings"]);
+const AdminMedia = lazy(loaders["/admin/media"]);
+const AdminActivity = lazy(loaders["/admin/activity"]);
+const AdminAnalytics = lazy(loaders["/admin/analytics"]);
 const AdminForgotPassword = lazy(() => import("../pages/admin/AdminForgotPassword.jsx"));
 const AdminResetPassword = lazy(() => import("../pages/admin/AdminResetPassword.jsx"));
 

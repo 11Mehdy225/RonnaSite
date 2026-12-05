@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import DOMPurify from "dompurify";
 import SEO from "../components/SEO.jsx";
+import { Skeleton } from "../components/ui/Skeleton.jsx";
+import { cachedRequest } from "../lib/requestCache.js";
 
 function formatDate(iso) {
   try {
@@ -31,10 +33,12 @@ useEffect(() => {
       setLoading(true);
       setErr(null);
       try {
-        const res = await fetch(`/api/news/slug/${encodeURIComponent(slug)}`);
-        const json = await res.json().catch(() => ({}));
-
-        if (!res.ok || json?.ok === false) throw new Error(json?.message || "Erreur de chargement");
+        const json = await cachedRequest(`public:news-detail:${slug}`, async () => {
+          const res = await fetch(`/api/news/slug/${encodeURIComponent(slug)}`);
+          const payload = await res.json().catch(() => ({}));
+          if (!res.ok || payload?.ok === false) throw new Error(payload?.message || "Erreur de chargement");
+          return payload;
+        }, { ttl: 60_000 });
         if (!cancelled) setItem(json.item);
       } catch (e) {
         if (!cancelled) setErr(e?.message || "Erreur réseau");
@@ -81,9 +85,11 @@ useEffect(() => {
         </button>
 
         {loading && (
-          <div style={styles.card}>
-            <div style={styles.h1}>Chargement…</div>
-            <div style={styles.p}>Récupération de l’actualité.</div>
+          <div style={{ ...styles.card, minHeight: 520 }} role="status" aria-label="Chargement de l’actualité">
+            <Skeleton style={{ width: 130, height: 32 }} rounded />
+            <Skeleton style={{ width: "78%", height: 54, marginTop: 22 }} />
+            <Skeleton style={{ width: "92%", height: 18, marginTop: 18 }} />
+            <Skeleton style={{ width: "100%", height: 260, marginTop: 24 }} />
           </div>
         )}
 

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { isAnalyticsOptedOut, setAnalyticsOptOut } from "../../lib/analytics.js";
+import { CardGridSkeleton } from "../../components/ui/Skeleton.jsx";
 
 const eventLabel = {
   page_view: "Pages vues", tool_click: "Clics vers un outil", tool_started: "Outils commencés", tool_completed: "Résultats obtenus",
@@ -55,7 +56,7 @@ export default function AdminAnalytics() {
     <header><div><span>Mesure des campagnes</span><h1>Acquisition et conversions</h1><p>Suivez les visites, l’utilisation des outils et les demandes attribuées à chaque lien publicitaire.</p></div><select value={days} onChange={(e) => { setLoading(true); setError(""); setDays(Number(e.target.value)); }}><option value="7">7 derniers jours</option><option value="30">30 derniers jours</option><option value="90">90 derniers jours</option></select></header>
 
     {error && <div className="rg-campaigns__error">{error}</div>}
-    {loading ? <div className="rg-campaigns__empty">Chargement…</div> : <>
+    {loading ? <CardGridSkeleton count={6} minHeight={90} /> : <>
       <section className="rg-campaigns__kpis">
         <article><span>Sessions uniques</span><strong>{data?.uniqueSessions || 0}</strong></article>
         {["page_view", "tool_started", "tool_completed", "quote_submitted", "whatsapp_click"].map((event) => <article key={event}><span>{eventLabel[event]}</span><strong>{events[event] || 0}</strong></article>)}

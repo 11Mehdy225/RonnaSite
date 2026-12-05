@@ -605,6 +605,7 @@ import Placeholder from "@tiptap/extension-placeholder";
 import ImageUploader from "../../components/admin/ImageUploader.jsx";
 import { deleteNews } from "../../lib/adminApi.js";
 import ContentPreview from "../../components/admin/ContentPreview.jsx";
+import { CardGridSkeleton } from "../../components/ui/Skeleton.jsx";
 
 const CATEGORY_OPTIONS = [
   { value: "COMMUNIQUE", label: "Communiqué" },
@@ -851,7 +852,7 @@ export default function AdminNewsForm({ mode = "create" }) {
         data={{ title, excerpt, category, coverImage, content: editorHtml, published }}
       />
 
-      {loading && <div style={styles.state}>Chargement…</div>}
+      {loading && <CardGridSkeleton count={2} minHeight={440} />}
       {!loading && err && <div style={{ ...styles.state, ...styles.stateErr }}>{err}</div>}
       {!loading && notice && <div style={{ ...styles.state, ...styles.stateOk }}>{notice}</div>}
 

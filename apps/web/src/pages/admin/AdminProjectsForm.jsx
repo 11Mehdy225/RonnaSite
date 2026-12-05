@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import ImageUploader from "../../components/admin/ImageUploader.jsx";
 import GalleryUploader from "../../components/admin/GalleryUploader.jsx";
 import ContentPreview from "../../components/admin/ContentPreview.jsx";
+import { CardGridSkeleton } from "../../components/ui/Skeleton.jsx";
 
 const CTA_SECONDARY_TYPES = [
   { value: "CONTACT", label: "Contact (redirige vers /contact)" },
@@ -246,7 +247,7 @@ export default function AdminProjectsForm({ mode }) {
 
       <div style={styles.card}>
         {loading ? (
-          <div style={styles.empty}>Chargement…</div>
+          <CardGridSkeleton count={2} minHeight={440} />
         ) : (
           <form id="projectForm" onSubmit={onSubmit} style={styles.form}>
             <div className="_rg_admin_grid2" style={styles.grid2}>

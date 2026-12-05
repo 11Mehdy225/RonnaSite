@@ -344,6 +344,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { adminFetch } from "../../lib/adminApi.js";
 import ImageUploader from "../../components/admin/ImageUploader.jsx";
 import ContentPreview from "../../components/admin/ContentPreview.jsx";
+import { CardGridSkeleton } from "../../components/ui/Skeleton.jsx";
 
 function toInputDate(iso) {
   if (!iso) return "";
@@ -566,7 +567,7 @@ export default function AdminFoundationForm({ mode = "create" }) {
       )}
 
       {loading ? (
-        <div style={styles.card}>Chargement…</div>
+        <CardGridSkeleton count={2} minHeight={420} />
       ) : (
         <div style={styles.card}>
           <div className="rgAdminGrid2" style={styles.grid2}>
