@@ -10,6 +10,7 @@ const router = express.Router();
  */
 router.get("/foundation/actions", async (req, res) => {
   try {
+    res.set("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
     const db = getDb();
 
     const items = await db
@@ -43,6 +44,7 @@ router.get("/foundation/actions", async (req, res) => {
  */
 router.get("/foundation/actions/:id", async (req, res) => {
   try {
+    res.set("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
     const db = getDb();
     const { id } = req.params;
 

@@ -8,6 +8,7 @@ const router = express.Router();
  */
 router.get("/projects", async (req, res) => {
   try {
+    res.set("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
     const db = getDb();
 
     const category = (req.query.category || "").toString().trim();
@@ -64,6 +65,7 @@ router.get("/projects", async (req, res) => {
  */
 router.get("/projects/slug/:slug", async (req, res) => {
   try {
+    res.set("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
     const db = getDb();
     const { slug } = req.params;
 

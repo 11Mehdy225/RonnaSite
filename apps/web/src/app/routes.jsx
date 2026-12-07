@@ -29,16 +29,24 @@ export function preloadRoute(pathname) {
 }
 
 export function preloadLikelyRoutes(pathname) {
-  const candidates = pathname.startsWith("/admin")
-    ? ["/admin", "/admin/news", "/admin/projects"]
-    : ["/services", "/realisations", "/contact"];
+  const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const constrainedNetwork = connection?.saveData || /(^|-)2g$|3g$/.test(connection?.effectiveType || "");
+  if (constrainedNetwork) return () => {};
+
+  const candidate = pathname.startsWith("/admin")
+    ? (pathname === "/admin" ? "/admin/projects" : "/admin")
+    : ({
+        "/": "/services",
+        "/services": "/realisations",
+        "/realisations": "/contact",
+      }[pathname] || "/contact");
   let cancelled = false;
   const run = () => {
-    if (!cancelled) candidates.filter((path) => path !== pathname).forEach((path) => preloadRoute(path));
+    if (!cancelled && candidate !== pathname) preloadRoute(candidate);
   };
   const id = "requestIdleCallback" in window
-    ? window.requestIdleCallback(run, { timeout: 1800 })
-    : window.setTimeout(run, 900);
+    ? window.requestIdleCallback(run, { timeout: 5000 })
+    : window.setTimeout(run, 3500);
   return () => {
     cancelled = true;
     if ("cancelIdleCallback" in window) window.cancelIdleCallback(id);

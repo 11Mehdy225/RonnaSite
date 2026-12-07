@@ -9,6 +9,7 @@ const router = express.Router();
  */
 router.get("/news", async (req, res) => {
   try {
+    res.set("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
     const db = getDb();
 
     const category = (req.query.category || "").toString().trim();
@@ -57,6 +58,7 @@ router.get("/news", async (req, res) => {
  */
 router.get("/news/:id", async (req, res) => {
   try {
+    res.set("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
     const db = getDb();
     const { id } = req.params;
 
@@ -75,6 +77,7 @@ router.get("/news/:id", async (req, res) => {
 // GET /api/news/slug/:slug
 router.get("/news/slug/:slug", async (req, res) => {
   try {
+    res.set("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
     const db = getDb();
     const { slug } = req.params;
 

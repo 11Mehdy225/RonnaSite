@@ -9,15 +9,19 @@ export default function DataVortexBackground() {
 
     const context = canvas.getContext("2d");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const particles = Array.from({ length: 64 }, (_, i) => ({
-      angle: (i / 64) * Math.PI * 2 + Math.random() * 0.35,
+    const compactDisplay = window.matchMedia("(max-width: 768px)").matches;
+    const particleCount = compactDisplay ? 32 : 56;
+    const streamCount = compactDisplay ? 4 : 7;
+    const frameInterval = compactDisplay ? 1000 / 30 : 1000 / 60;
+    const particles = Array.from({ length: particleCount }, (_, i) => ({
+      angle: (i / particleCount) * Math.PI * 2 + Math.random() * 0.35,
       radius: 0.1 + Math.random() * 0.9,
       speed: 0.045 + Math.random() * 0.07,
       size: 0.7 + Math.random() * 1.6,
       depth: 0.4 + Math.random() * 0.6,
     }));
-    const streams = Array.from({ length: 8 }, (_, i) => ({
-      offset: i / 8,
+    const streams = Array.from({ length: streamCount }, (_, i) => ({
+      offset: i / streamCount,
       speed: 0.04 + Math.random() * 0.03,
       side: i % 2 === 0 ? -1 : 1,
       bend: -0.6 + Math.random() * 1.2,
@@ -27,9 +31,10 @@ export default function DataVortexBackground() {
     let height = 0;
     let animationFrame = 0;
     let startTime = performance.now();
+    let lastFrame = 0;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = compactDisplay ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = Math.max(1, Math.round(width * dpr));
@@ -53,6 +58,11 @@ export default function DataVortexBackground() {
     };
 
     const draw = (time) => {
+      if (!reduceMotion && time - lastFrame < frameInterval) {
+        animationFrame = window.requestAnimationFrame(draw);
+        return;
+      }
+      lastFrame = time;
       const elapsed = reduceMotion ? 0 : (time - startTime) / 1000;
       const centerX = width * 0.5;
       const centerY = height * 0.48;
@@ -93,7 +103,7 @@ export default function DataVortexBackground() {
       positions.forEach((point) => {
         context.fillStyle = `rgba(147,197,253,${0.42 + point.depth * 0.4})`;
         context.shadowColor = "rgba(95,183,255,0.8)";
-        context.shadowBlur = 8;
+        context.shadowBlur = compactDisplay ? 4 : 8;
         context.beginPath();
         context.arc(point.x, point.y, point.size, 0, Math.PI * 2);
         context.fill();
@@ -115,7 +125,7 @@ export default function DataVortexBackground() {
         context.stroke();
         context.fillStyle = "rgba(191,219,254,0.94)";
         context.shadowColor = "rgba(59,130,246,0.88)";
-        context.shadowBlur = 11;
+        context.shadowBlur = compactDisplay ? 5 : 11;
         context.beginPath();
         context.arc(point.x, point.y, 2.1, 0, Math.PI * 2);
         context.fill();
@@ -131,17 +141,28 @@ export default function DataVortexBackground() {
       if (!reduceMotion) animationFrame = window.requestAnimationFrame(draw);
     };
 
+    const onVisibilityChange = () => {
+      window.cancelAnimationFrame(animationFrame);
+      if (!document.hidden && !reduceMotion) {
+        startTime = performance.now();
+        lastFrame = 0;
+        animationFrame = window.requestAnimationFrame(draw);
+      }
+    };
+
     const onResize = () => {
       resize();
       if (reduceMotion) draw(performance.now());
     };
     window.addEventListener("resize", onResize, { passive: true });
+    document.addEventListener("visibilitychange", onVisibilityChange);
     resize();
     startTime = performance.now();
     draw(startTime);
 
     return () => {
       window.removeEventListener("resize", onResize);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       window.cancelAnimationFrame(animationFrame);
     };
   }, []);
