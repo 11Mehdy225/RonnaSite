@@ -1,36 +1,12 @@
 import HeroVortex from "../components/hero/HeroVortex.jsx";
 import ServicesBanners from "../components/home/ServicesBanners.jsx";
+import ProjectsShowcase from "../components/home/ProjectsShowcase.jsx";
 import ContactTeaser from "../components/home/ContactTeaser.jsx";
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO.jsx"; 
-import { apiUrl } from "../lib/api.js";
 import acoLogo from "../assets/partners/aco-optimized.jpg";
 
 export default function Home() {
-  const [projects, setProjects] = useState([]);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    fetch(apiUrl("/api/projects?limit=3&page=1"))
-      .then((response) => response.json())
-      .then((json) => {
-        if (!cancelled && Array.isArray(json?.items)) {
-          setProjects(
-            json.items
-              .filter((project) => project.slug !== "application-gestion-de-caisse-restaurant")
-              .slice(0, 3)
-          );
-        }
-      })
-      .catch(() => {});
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
   return (
     <>
      <SEO
@@ -75,47 +51,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="projets" style={styles.section}>
-        <div style={styles.container}>
-          <div style={styles.sectionHead}>
-            <div>
-              <div style={styles.kicker}>Projets livrés</div>
-              <h2 style={styles.h2}>Nos réalisations</h2>
-            </div>
-            <Link to="/realisations" style={styles.textLink}>Voir toutes les réalisations →</Link>
-          </div>
-
-          {projects.length > 0 ? (
-            <div style={styles.projectsGrid} className="rg-home-projects">
-              {projects.map((project) => (
-                <Link key={project._id} to={`/realisations/${project.slug}`} style={styles.projectCard}>
-                  {project.coverImage ? (
-                    <img
-                      src={project.coverImage}
-                      alt={project.title}
-                      style={styles.projectImg}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  ) : (
-                    <div style={styles.projectPlaceholder}>RONNA GROUP</div>
-                  )}
-                  <div style={styles.projectBody}>
-                    <div style={styles.projectCategory}>{project.category || "Réalisation"}</div>
-                    <h3 style={styles.projectTitle}>{project.title}</h3>
-                    <p style={styles.projectExcerpt}>{project.excerpt}</p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          ) : (
-            <div style={styles.emptyCard}>
-              Découvrez les projets conçus et accompagnés par Ronna Group.
-              <Link to="/realisations" style={styles.inlineLink}>Explorer nos réalisations →</Link>
-            </div>
-          )}
-        </div>
-      </section>
+      <ProjectsShowcase />
 
       <section style={styles.auditSection}>
         <div style={styles.container}>
