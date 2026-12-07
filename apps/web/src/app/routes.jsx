@@ -25,7 +25,7 @@ export function preloadRoute(pathname) {
   const normalized = pathname !== "/" ? pathname.replace(/\/$/, "") : pathname;
   const loader = loaders[normalized] || Object.entries(loaders)
     .find(([path]) => path !== "/" && normalized.startsWith(`${path}/`))?.[1];
-  return loader ? loader() : Promise.resolve();
+  return loader ? loader().catch(() => undefined) : Promise.resolve();
 }
 
 export function preloadLikelyRoutes(pathname) {

@@ -163,7 +163,7 @@ export default function DevisExpress() {
         {step === 2 && <section className="rg-devis__panel">
           <div className="rg-devis__heading"><span>Étape 2 sur 3</span><h2>Que doit inclure votre projet ?</h2><p>Sélectionnez les éléments utiles. Vous pourrez préciser le reste avec notre équipe.</p></div>
           <div className="rg-devis__features">
-            {FEATURES.map((item) => <label key={item.id} className={features.includes(item.id) ? "selected" : ""}><input type="checkbox" checked={features.includes(item.id)} onChange={() => toggleFeature(item.id)} /><i>{features.includes(item.id) ? "✓" : "+"}</i><span>{item.label}</span></label>)}
+            {FEATURES.map((item) => <label key={item.id} className={features.includes(item.id) ? "selected" : ""}><input type="checkbox" checked={features.includes(item.id)} onChange={() => toggleFeature(item.id)} /><i>{features.includes(item.id) ? "•" : "+"}</i><span>{item.label}</span></label>)}
           </div>
           <div className="rg-devis__nav"><button className="secondary" onClick={() => next(1)}>← Retour</button><button onClick={() => next(3)}>Continuer →</button></div>
         </section>}

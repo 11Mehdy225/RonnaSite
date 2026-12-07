@@ -762,7 +762,7 @@ export default function AdminNewsForm({ mode = "create" }) {
         throw new Error(json?.message || "Échec de sauvegarde.");
       }
 
-      setNotice(publish ? "Publié ✅" : "Enregistré en brouillon ✅");
+      setNotice(publish ? "Publié" : "Enregistré en brouillon");
 
       if (!isEdit && json?.item?._id) {
         nav(`/admin/news/${json.item._id}/edit`, { replace: true });
@@ -929,7 +929,7 @@ export default function AdminNewsForm({ mode = "create" }) {
 
             {!canSubmit && (
               <div style={styles.warn}>
-                ⚠️ Remplis Titre (≥ 3), Résumé (≥ 10) et Contenu (≥ 20) avant publication.
+                Remplis Titre (≥ 3), Résumé (≥ 10) et Contenu (≥ 20) avant publication.
               </div>
             )}
           </div>

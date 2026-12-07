@@ -49,6 +49,14 @@ export default function App() {
     return cancel;
   }, [pathname]);
 
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      window.sessionStorage.removeItem("rg-preload-recovery");
+      window.sessionStorage.removeItem("rg-render-recovery");
+    }, 15_000);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <div className={isAdmin ? "rgAdminApp" : "rgPublicShell"}>
     <Helmet>

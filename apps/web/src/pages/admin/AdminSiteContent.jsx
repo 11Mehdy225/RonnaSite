@@ -89,7 +89,7 @@ function CeoBlock() {
     setSaving(true);
     try {
       await putSiteContent("ceo_message", data);
-      setNotice({ type: "ok", text: "Enregistré ✅" });
+      setNotice({ type: "ok", text: "Enregistré" });
     } catch (e) {
       setNotice({ type: "err", text: e.message || "Erreur sauvegarde" });
     } finally {
@@ -161,10 +161,10 @@ function TeamBlock() {
       }
       if (isEditing) {
         await updateTeamMember(editingId, form);
-        setNotice({ type: "ok", text: "Modifié ✅" });
+        setNotice({ type: "ok", text: "Modifié" });
       } else {
         await createTeamMember(form);
-        setNotice({ type: "ok", text: "Ajouté ✅" });
+        setNotice({ type: "ok", text: "Ajouté" });
       }
       reset();
       await load();
@@ -192,7 +192,7 @@ function TeamBlock() {
     setNotice(null);
     try {
       await deleteTeamMember(id);
-      setNotice({ type: "ok", text: "Supprimé ✅" });
+      setNotice({ type: "ok", text: "Supprimé" });
       if (editingId === id) reset();
       await load();
     } catch (e) {
@@ -318,7 +318,7 @@ function VideoBlock() {
     setNotice(null);
     try {
       await putSiteContent("team_video", data);
-      setNotice({ type: "ok", text: "Enregistré ✅" });
+      setNotice({ type: "ok", text: "Enregistré" });
     } catch (e) {
       setNotice({ type: "err", text: e.message || "Erreur" });
     } finally {
@@ -379,7 +379,7 @@ function AboutBlock() {
     setNotice(null);
     try {
       await putSiteContent("about_group", data);
-      setNotice({ type: "ok", text: "Enregistré ✅" });
+      setNotice({ type: "ok", text: "Enregistré" });
     } catch (e) {
       setNotice({ type: "err", text: e.message || "Erreur" });
     } finally {

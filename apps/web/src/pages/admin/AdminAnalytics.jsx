@@ -89,7 +89,7 @@ export default function AdminAnalytics() {
         <label><span>Nom de campagne</span><input value={builder.campaign} onChange={(e) => setBuilder({ ...builder, campaign: e.target.value })} placeholder="audit_novembre" /></label>
         <label className="wide"><span>Variante de publicité <small>(facultatif)</small></span><input value={builder.content} onChange={(e) => setBuilder({ ...builder, content: e.target.value })} placeholder="video_1, image_bleue…" /></label>
       </div>
-      <div className="rg-campaigns__url"><code>{campaignUrl}</code><button type="button" onClick={copyUrl} disabled={!builder.campaign.trim()}>{copied ? "Lien copié ✓" : "Copier le lien"}</button></div>
+      <div className="rg-campaigns__url"><code>{campaignUrl}</code><button type="button" onClick={copyUrl} disabled={!builder.campaign.trim()}>{copied ? "Lien copié" : "Copier le lien"}</button></div>
     </section>
     <style>{css}</style>
   </div>;
