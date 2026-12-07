@@ -9,13 +9,16 @@ import ErrorBoundary from "./components/utils/ErrorBoundary.jsx";
 const PRELOAD_RECOVERY_KEY = "rg-preload-recovery";
 
 window.addEventListener("vite:preloadError", (event) => {
-  event.preventDefault();
   const previousAttempt = Number(window.sessionStorage.getItem(PRELOAD_RECOVERY_KEY) || 0);
   const now = Date.now();
 
   if (!previousAttempt || now - previousAttempt > 60_000) {
+    event.preventDefault();
     window.sessionStorage.setItem(PRELOAD_RECOVERY_KEY, String(now));
     window.location.reload();
+  } else if (window.location.pathname !== "/") {
+    event.preventDefault();
+    window.location.replace("/");
   }
 });
 
