@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
 import s1 from "../assets/brands/services/ronnastudio.jpg";
 import s2 from "../assets/brands/services/web.PNG";
@@ -74,18 +75,26 @@ function ServiceCard({ item, onOpen }) {
   const navigate = useNavigate();
   const subject = `Demande — ${item.title}`;
   return (
-    <article id={item.id} style={styles.card} className="rg-compact-service">
-      <div style={styles.cardHead}>
-        <div style={styles.media}><img src={item.image} alt="" style={styles.image} loading="lazy" decoding="async" /></div>
-        <div>
-        <div style={styles.kicker}>{item.category}</div>
-        <h2 style={styles.title}>{item.title}</h2>
-        </div>
+    <article id={item.id} className="rg-service-card">
+      <div className="rg-service-card__visual">
+        <img src={item.image} alt={`Identité visuelle du service ${item.title}`} loading="lazy" decoding="async" />
       </div>
-      <p style={styles.promise}>{item.promise}</p>
-      <div style={styles.cardActions}>
-        <button type="button" style={styles.detailsBtn} onClick={() => onOpen(item)}>Voir les détails</button>
-        <button type="button" style={styles.ctaBtn} onClick={() => navigate(`/contact?service=${item.code}&subject=${encodeURIComponent(subject)}`)}>Demander →</button>
+      <div className="rg-service-card__content">
+        <div className="rg-service-card__head">
+          <div>
+            <div style={styles.kicker}>{item.category}</div>
+            <h2 style={styles.title}>{item.title}</h2>
+          </div>
+          <span aria-hidden="true">{item.title.replace("Ronna ", "").slice(0, 2).toUpperCase()}</span>
+        </div>
+        <p style={styles.promise}>{item.promise}</p>
+        <ul className="rg-service-card__highlights">
+          {item.bullets.slice(0, 2).map((bullet) => <li key={bullet}>{bullet}</li>)}
+        </ul>
+        <div className="rg-service-card__actions">
+          <button type="button" className="rg-service-card__details" onClick={() => onOpen(item)} aria-label={`Voir les détails de ${item.title}`}>Voir les détails</button>
+          <button type="button" className="rg-service-card__request" onClick={() => navigate(`/contact?service=${item.code}&subject=${encodeURIComponent(subject)}`)} aria-label={`Demander un échange pour ${item.title}`}>Nous contacter</button>
+        </div>
       </div>
     </article>
   );
@@ -106,7 +115,7 @@ function ServiceModal({ item, open, onClose }) {
 
   if (!mounted || !item) return null;
   const current = item;
-  return (
+  return createPortal(
     <div className={`rg-modal-layer${active ? " is-open" : ""}`} style={styles.overlay} role="dialog" aria-modal="true" aria-label={`Détails de ${current.title}`} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <div className="rg-modal-card" style={styles.modal}>
         <div style={styles.modalTop}>
@@ -118,9 +127,10 @@ function ServiceModal({ item, open, onClose }) {
         <strong style={styles.smallTitle}>Ce que nous pouvons prendre en charge</strong>
         <ul style={styles.bullets}>{current.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
         <p style={styles.ideal}><strong>Idéal pour :</strong> {current.idealFor}</p>
-        <button type="button" style={styles.modalCta} onClick={() => navigate(`/contact?service=${current.code}&subject=${encodeURIComponent(`Demande — ${current.title}`)}`)}>{current.cta} →</button>
+        <button type="button" style={styles.modalCta} onClick={() => navigate(`/contact?service=${current.code}&subject=${encodeURIComponent(`Demande — ${current.title}`)}`)}>{current.cta}</button>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
@@ -147,15 +157,16 @@ export default function Services() {
         </header>
 
         <section style={styles.section}>
-          <div style={styles.list} className="rg-services-compact-grid">{SERVICES.map((item) => <ServiceCard key={item.id} item={item} onOpen={openService} />)}</div>
+          <div className="rg-services-grid">{SERVICES.map((item) => <ServiceCard key={item.id} item={item} onOpen={openService} />)}</div>
         </section>
 
         <section style={styles.finalCta}>
           <div><div style={styles.heroKicker}>Vous hésitez entre plusieurs services ?</div><h2 style={styles.finalTitle}>Décrivez simplement votre besoin</h2><p style={styles.heroText}>Nous vous aiderons à identifier le bon point de départ et à cadrer la suite.</p></div>
-          <Link to="/contact" style={styles.finalLink}>Parler à l’équipe →</Link>
+          <Link to="/contact" style={styles.finalLink}>Parler à l’équipe</Link>
         </section>
         <ServiceModal item={activeService} open={serviceOpen} onClose={() => setServiceOpen(false)} />
       </main>
+      <style>{css}</style>
     </>
   );
 }
@@ -169,20 +180,12 @@ const styles = {
   heroText: { maxWidth: 760, margin: "15px auto 0", color: "rgba(255,255,255,.72)", fontSize: 16, lineHeight: 1.75 },
   principles: { display: "flex", justifyContent: "center", gap: 9, flexWrap: "wrap", marginTop: 22 },
   section: { maxWidth: 1200, margin: "0 auto", padding: "28px 18px 0" },
-  list: { display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))", gap: 12 },
-  card: { minWidth: 0, minHeight: 220, padding: 16, borderRadius: 20, border: "1px solid rgba(255,255,255,.1)", background: "rgba(255,255,255,.035)", display: "flex", flexDirection: "column" },
-  cardHead: { display: "flex", alignItems: "center", gap: 12, minWidth: 0 },
-  media: { width: 58, height: 58, flex: "0 0 58px", padding: 4, borderRadius: 14, background: "rgba(255,255,255,.96)", overflow: "hidden" },
-  image: { width: "100%", height: "100%", objectFit: "contain", display: "block" },
   kicker: { fontSize: 11, letterSpacing: 1.4, textTransform: "uppercase", color: "rgba(95,183,255,.9)", fontWeight: 900 },
-  title: { margin: "5px 0 0", fontSize: 18, lineHeight: 1.2 }, promise: { margin: "15px 0", fontSize: 14, lineHeight: 1.55, color: "rgba(255,255,255,.76)" },
+  title: { margin: "6px 0 0", fontSize: 21, lineHeight: 1.15 }, promise: { margin: "17px 0 0", fontSize: 15, lineHeight: 1.55, color: "rgba(255,255,255,.8)" },
   desc: { margin: "10px 0 0", color: "rgba(255,255,255,.72)", lineHeight: 1.7 },
   deliverables: { marginTop: 18, paddingTop: 16, borderTop: "1px solid rgba(255,255,255,.08)" }, smallTitle: { fontSize: 13 },
   bullets: { margin: "9px 0 0", paddingLeft: 19, color: "rgba(255,255,255,.75)", lineHeight: 1.7 },
   ideal: { margin: "14px 0 0", color: "rgba(255,255,255,.68)", lineHeight: 1.6, fontSize: 14 },
-  cardActions: { marginTop: "auto", display: "flex", gap: 7, flexWrap: "wrap" },
-  detailsBtn: { padding: "9px 11px", borderRadius: 999, border: "1px solid rgba(255,255,255,.14)", background: "rgba(255,255,255,.04)", color: "white", fontSize: 12, cursor: "pointer" },
-  ctaBtn: { padding: "9px 11px", borderRadius: 999, border: "1px solid rgba(255,255,255,.12)", background: "#1F4FD8", color: "white", fontWeight: 800, fontSize: 12, cursor: "pointer" },
   overlay: { position: "fixed", inset: 0, zIndex: 200, padding: 18, background: "rgba(0,0,0,.78)", display: "grid", placeItems: "center" },
   modal: { width: "min(620px,100%)", maxHeight: "90vh", overflowY: "auto", padding: "clamp(20px,4vw,34px)", borderRadius: 24, border: "1px solid rgba(255,255,255,.16)", background: "#071127", boxShadow: "0 30px 90px rgba(0,0,0,.55)" },
   modalTop: { display: "flex", justifyContent: "space-between", alignItems: "start", gap: 16 }, modalTitle: { margin: "7px 0 0", fontSize: 28 },
@@ -192,3 +195,7 @@ const styles = {
   finalCta: { maxWidth: 1164, margin: "34px auto 0", padding: "clamp(22px,4vw,38px)", borderRadius: 26, border: "1px solid rgba(95,183,255,.2)", background: "linear-gradient(135deg,rgba(31,79,216,.18),rgba(255,255,255,.035))", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 22, flexWrap: "wrap" },
   finalTitle: { margin: "8px 0 0", fontSize: 28 }, finalLink: { padding: "12px 17px", borderRadius: 999, background: "white", color: "#071127", fontWeight: 900 },
 };
+
+const css = `
+.rg-services-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.rg-service-card{min-width:0;min-height:300px;display:grid;grid-template-columns:150px minmax(0,1fr);overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.022));transition:transform var(--rg-duration-interaction,180ms) var(--rg-ease-standard,cubic-bezier(.22,1,.36,1)),border-color var(--rg-duration-interaction,180ms) ease,background var(--rg-duration-interaction,180ms) ease}.rg-service-card:hover{transform:translateY(-3px);border-color:rgba(106,150,255,.3);background:linear-gradient(145deg,rgba(31,79,216,.12),rgba(255,255,255,.028))}.rg-service-card__visual{min-height:100%;padding:16px;display:grid;place-items:center;border-right:1px solid rgba(255,255,255,.08);background:rgba(3,10,26,.42)}.rg-service-card__visual img{width:100%;aspect-ratio:1;display:block;object-fit:contain;border-radius:18px;background:rgba(255,255,255,.96)}.rg-service-card__content{padding:24px 22px;display:flex;flex-direction:column}.rg-service-card__head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.rg-service-card__head>span{width:34px;height:34px;display:grid;place-items:center;flex:0 0 34px;border:1px solid rgba(111,151,255,.2);border-radius:10px;background:rgba(31,79,216,.1);color:#92b0ff;font-size:10px;font-weight:900;letter-spacing:.7px}.rg-service-card__highlights{margin:18px 0 0;padding:16px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;border-top:1px solid rgba(255,255,255,.08);list-style:none}.rg-service-card__highlights li{position:relative;padding-left:12px;color:rgba(255,255,255,.58);font-size:12px;line-height:1.45}.rg-service-card__highlights li::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;border-radius:50%;background:#6e94f5}.rg-service-card__actions{margin-top:auto;padding-top:22px;display:flex;gap:8px}.rg-service-card__actions button{min-height:40px;padding:10px 14px;border-radius:999px;color:#fff;font:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:transform var(--rg-duration-interaction,180ms) var(--rg-ease-standard,cubic-bezier(.22,1,.36,1)),background var(--rg-duration-interaction,180ms) ease}.rg-service-card__actions button:active{transform:scale(.98)}.rg-service-card__details{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.035)}.rg-service-card__request{border:1px solid rgba(80,119,235,.7);background:#1f4fd8}.rg-service-card__details:hover{background:rgba(255,255,255,.08)}.rg-service-card__request:hover{background:#2a58db}@media(max-width:900px){.rg-service-card{grid-template-columns:120px minmax(0,1fr)}.rg-service-card__highlights{grid-template-columns:1fr}}@media(max-width:680px){.rg-services-grid{grid-template-columns:1fr;gap:11px}.rg-service-card{min-height:0;grid-template-columns:92px minmax(0,1fr);border-radius:18px}.rg-service-card__visual{padding:12px}.rg-service-card__visual img{border-radius:14px}.rg-service-card__content{padding:18px 16px}.rg-service-card__head>span{display:none}.rg-service-card__highlights{display:none}.rg-service-card__actions{padding-top:18px}.rg-service-card__actions button{flex:1;padding-inline:10px}}@media(max-width:390px){.rg-service-card{grid-template-columns:76px minmax(0,1fr)}.rg-service-card__visual{padding:9px}.rg-service-card__content{padding:16px 13px}.rg-service-card__actions{flex-direction:column}.rg-service-card__actions button{width:100%}}@media(prefers-reduced-motion:reduce){.rg-service-card,.rg-service-card__actions button{transition:none}.rg-service-card:hover{transform:none}}
+`;
