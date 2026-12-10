@@ -11,6 +11,8 @@ import { PageSkeleton } from "../components/ui/Skeleton.jsx";
 import { preloadLikelyRoutes } from "./routes.jsx";
 
 const MentionsLegales = lazy(() => import("../pages/MentionsLegales.jsx"));
+const ConditionsUtilisation = lazy(() => import("../pages/ConditionsUtilisation.jsx"));
+const PolitiqueConfidentialite = lazy(() => import("../pages/PolitiqueConfidentialite.jsx"));
 const NotFound = lazy(() => import("../pages/NotFound.jsx"));
 
 
@@ -78,6 +80,8 @@ export default function App() {
         <div className="rg-route-frame" key={isAdmin ? "admin-shell" : location.pathname}>
           <Routes>
             <Route path="/mentions-legales" element={<MentionsLegales />} />
+            <Route path="/conditions-utilisation" element={<ConditionsUtilisation />} />
+            <Route path="/politique-confidentialite" element={<PolitiqueConfidentialite />} />
             {renderRoutes(routes)}
             <Route path="*" element={<NotFound />} />
           </Routes>

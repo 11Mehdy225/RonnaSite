@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 
 export default function MentionsLegales() {
 
@@ -102,6 +103,10 @@ export default function MentionsLegales() {
             Pour toute question relative à la protection des données personnelles ou à l’exercice de
             vos droits, vous pouvez nous contacter à l’adresse : <strong>contact@ronnagroup.net</strong>.
           </p>
+          <p style={styles.pLinks}>
+            Consultez également notre <Link to="/politique-confidentialite">politique de confidentialité</Link>
+            {" "}et nos <Link to="/conditions-utilisation">conditions d’utilisation</Link>.
+          </p>
         </section>
       </div>
     </main>
@@ -148,6 +153,11 @@ const styles = {
     color: "rgba(255,255,255,0.78)",
     lineHeight: 1.7,
     margin: 0,
+  },
+  pLinks: {
+    color: "rgba(255,255,255,0.78)",
+    lineHeight: 1.7,
+    margin: "10px 0 0",
   },
   muted: {
     marginTop: 10,

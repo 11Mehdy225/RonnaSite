@@ -113,6 +113,14 @@
       "destination": "/seo/mentions-legales.html"
     },
     {
+      "source": "/conditions-utilisation",
+      "destination": "/seo/conditions-utilisation.html"
+    },
+    {
+      "source": "/politique-confidentialite",
+      "destination": "/seo/politique-confidentialite.html"
+    },
+    {
       "source": "/creation-site-web-abidjan",
       "destination": "/seo/creation-site-web-abidjan.html"
     },

@@ -80,6 +80,8 @@ export default function Footer() {
         <span>© {year} RONNA GROUP. Tous droits réservés.</span>
         <div>
           <Link to="/mentions-legales">Mentions légales</Link>
+          <Link to="/conditions-utilisation">Conditions d’utilisation</Link>
+          <Link to="/politique-confidentialite">Confidentialité</Link>
           <a href="mailto:contact@ronnagroup.net">Support</a>
         </div>
       </div>
@@ -112,7 +114,7 @@ const css = `
 .rg-footer__more { display: inline-block; margin-top: 14px; color: #8eafff !important; font-size: 12.5px; font-weight: 800; }
 .rg-footer__social { margin-top: 5px; color: #8eafff !important; font-weight: 800; }
 .rg-footer__bottom { max-width: 1164px; margin: 0 auto; padding: 17px 28px; border-top: 1px solid rgba(255,255,255,.08); display: flex; align-items: center; justify-content: space-between; gap: 18px; color: rgba(255,255,255,.48); font-size: 12px; }
-.rg-footer__bottom div { display: flex; gap: 20px; }
+.rg-footer__bottom div { display: flex; gap: 20px; flex-wrap: wrap; }
 .rg-footer__bottom a:hover { color: rgba(255,255,255,.85); }
 @media (max-width: 900px) {
   .rg-footer__main { grid-template-columns: 1.25fr 1fr 1fr; }
