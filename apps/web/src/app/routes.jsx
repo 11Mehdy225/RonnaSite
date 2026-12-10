@@ -65,6 +65,7 @@ const Fondation = lazy(loaders["/fondation"]);
 const RealisationDetail = lazy(() => import("../pages/RealisationDetail.jsx"));
 const GboroDetail = lazy(() => import("../pages/GboroDetail.jsx"));
 const KavelyoDetail = lazy(() => import("../pages/KavelyoDetail.jsx"));
+const BookinDetail = lazy(() => import("../pages/BookinDetail.jsx"));
 const AuditExpress = lazy(() => import("../pages/AuditExpress.jsx"));
 const DevisExpress = lazy(loaders["/devis-express"]);
 const CahierDesCharges = lazy(() => import("../pages/CahierDesCharges.jsx"));
@@ -133,6 +134,7 @@ export const routes = [
   { path: "/realisations", element: <Realisations /> },
   { path: "/realisations/gboro", element: <GboroDetail /> },
   { path: "/realisations/kavelyo", element: <KavelyoDetail /> },
+  { path: "/realisations/bookin", element: <BookinDetail /> },
   { path: "/realisations/jalonis", element: <Navigate to="/realisations/kavelyo" replace /> },
   { path: "/realisations/:slug", element: <RealisationDetail /> },
   { path: "/audit-express", element: <AuditExpress /> },

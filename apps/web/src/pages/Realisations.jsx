@@ -39,6 +39,16 @@ const KAVELYO_PROJECT = {
   coverImage: "/realisations/kavelyo/kavelyo-accueil.jpg"
 };
 
+const BOOKIN_PROJECT = {
+  _id: "bookin",
+  title: "Bookin",
+  subtitle: "Chaque rendez-vous compte.",
+  slug: "bookin",
+  category: "SaaS · Réservation · Gestion d’activité",
+  excerpt: "Bookin réunit la réservation en ligne, l’agenda, les clientes, les prestations et les disponibilités dans un espace professionnel conçu par Ronna Group.",
+  coverImage: "/realisations/bookin/bookin-accueil.jpg"
+};
+
 function projectMeta(project) {
   if (project.slug === "audit-express") {
     return { status: "Outil disponible", type: "Diagnostic interactif", sector: "Entreprises & organisations" };
@@ -55,6 +65,13 @@ function projectMeta(project) {
       status: "Disponible en ligne",
       type: "Plateforme SaaS hybride",
       sector: "Gestion de projet"
+    };
+  }
+  if (project.slug === "bookin") {
+    return {
+      status: "Disponible en ligne",
+      type: "Plateforme Web SaaS",
+      sector: "Beauté, bien-être & services"
     };
   }
 
@@ -91,7 +108,7 @@ function ProjectShowcase({ project, index }) {
 
   return (
     <article
-      className={`rg-work__project${index % 2 ? " rg-work__project--reverse" : ""}${project.slug === "gboro" ? " rg-work__project--featured" : ""}${project.slug === "kavelyo" ? " rg-work__project--kavelyo" : ""}`}
+      className={`rg-work__project${index % 2 ? " rg-work__project--reverse" : ""}${project.slug === "gboro" ? " rg-work__project--featured" : ""}${project.slug === "kavelyo" ? " rg-work__project--kavelyo" : ""}${project.slug === "bookin" ? " rg-work__project--bookin" : ""}`}
       onClick={openDetail}
       onKeyDown={onKeyDown}
       role="link"
@@ -172,19 +189,27 @@ export default function Realisations() {
             .map((project) => {
               if (project.slug === "gboro") return { ...project, ...GBORO_PROJECT };
               if (project.slug === "kavelyo" || project.slug === "jalonis") return { ...project, ...KAVELYO_PROJECT };
+              if (project.slug === "bookin") return { ...project, ...BOOKIN_PROJECT };
               return project;
             })
             .sort((a, b) => {
-              const order = { kavelyo: 0, gboro: 1 };
+              const order = { kavelyo: 0, bookin: 1, gboro: 2 };
               return (order[a.slug] ?? 2) - (order[b.slug] ?? 2);
             });
-          const portfolioProjects = projects.some((project) => project.slug === "kavelyo")
-            ? projects
-            : [KAVELYO_PROJECT, ...projects];
+          const portfolioProjects = [...projects];
+          if (!portfolioProjects.some((project) => project.slug === "kavelyo")) portfolioProjects.push(KAVELYO_PROJECT);
+          if (!portfolioProjects.some((project) => project.slug === "bookin")) portfolioProjects.push(BOOKIN_PROJECT);
+          portfolioProjects.sort((a, b) => {
+            const order = { kavelyo: 0, bookin: 1, gboro: 2 };
+            return (order[a.slug] ?? 3) - (order[b.slug] ?? 3);
+          });
           setItems([...portfolioProjects, AUDIT_EXPRESS]);
         }
-      } catch (loadError) {
-        if (!cancelled) setError(loadError?.message || "Une erreur réseau est survenue.");
+      } catch {
+        if (!cancelled) {
+          setItems([KAVELYO_PROJECT, BOOKIN_PROJECT, GBORO_PROJECT, AUDIT_EXPRESS]);
+          setError("");
+        }
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -306,6 +331,8 @@ const css = `
 .rg-work__project--featured .rg-work__visual { background: #071b14; }
 .rg-work__project--featured .rg-work__visual img { object-fit: contain; }
 .rg-work__project--kavelyo .rg-work__visual { background: #0d1530; }
+.rg-work__project--bookin .rg-work__visual { background: #f5f5f3; }
+.rg-work__project--bookin .rg-work__visual img { object-position: center; }
 .rg-work__visual-mark { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(255,255,255,.1); font-size: 90px; font-weight: 950; letter-spacing: 10px; }
 .rg-work__audit-preview { position:absolute;z-index:1;inset:15%;padding:30px;display:flex;flex-direction:column;justify-content:center;border:1px solid rgba(255,255,255,.16);border-radius:24px;background:linear-gradient(145deg,rgba(31,79,216,.72),rgba(5,18,45,.92));box-shadow:0 28px 70px rgba(0,0,0,.28);transform:rotate(-2deg)}
 .rg-work__audit-preview>span{color:rgba(255,255,255,.68);font-size:11px;letter-spacing:1.2px;text-transform:uppercase}.rg-work__audit-preview>strong{margin:14px 0 18px;font-size:72px;line-height:.85}.rg-work__audit-preview small{font-size:15px;color:rgba(255,255,255,.55)}.rg-work__audit-preview i{height:7px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.12)}.rg-work__audit-preview b{display:block;width:78%;height:100%;border-radius:inherit;background:#8bb0ff}.rg-work__audit-preview p{margin:14px 0 0;color:rgba(255,255,255,.75);font-size:13px}

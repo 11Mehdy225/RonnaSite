@@ -15,6 +15,7 @@ const pages = [
   ["actualite-detail", "Actualité numérique | Ronna Group", "Retrouvez les analyses, conseils et actualités de Ronna Group sur le numérique et l’innovation en Côte d’Ivoire."],
   ["realisations", "Réalisations digitales en Côte d’Ivoire | Ronna Group", "Découvrez les sites web, applications, plateformes et projets numériques réalisés par Ronna Group à Abidjan et en Côte d’Ivoire."],
   ["kavelyo", "Kavelyo — Logiciel complet de gestion de projet | Ronna Group", "Découvrez Kavelyo, le logiciel de gestion de projet de Ronna Group : planning, Gantt, Scrum, documentation de projet, comptes rendus, décisions, actions, budgets et risques."],
+  ["bookin", "Bookin — Réservation et gestion d’activité | Ronna Group", "Découvrez Bookin, la plateforme Web de réservation et de gestion d’activité conçue par Ronna Group pour les professionnels de la beauté, du bien-être et des services."],
   ["realisation-detail", "Projet digital réalisé par Ronna Group", "Découvrez une réalisation de Ronna Group : site web, application ou solution numérique conçue pour répondre à un besoin concret."],
   ["fondation", "Fondation Ronna | Actions solidaires en Côte d’Ivoire", "Découvrez les actions de la Fondation Ronna en faveur de l’éducation, de la solidarité et de l’inclusion numérique en Côte d’Ivoire."],
   ["contact", "Contacter une agence digitale à Abidjan | Ronna Group", "Parlez de votre projet de site web, application, communication ou transformation digitale avec l’équipe Ronna Group à Abidjan."],
@@ -77,6 +78,8 @@ for (const [slug, title, description] of pages) {
       ? "realisations"
       : slug === "kavelyo"
         ? "realisations/kavelyo"
+        : slug === "bookin"
+          ? "realisations/bookin"
         : slug;
   const canonical = `${siteUrl}/${canonicalSlug}`;
   fs.writeFileSync(path.join(seoDir, `${slug}.html`), injectMeta(template, { title, description, canonical }));

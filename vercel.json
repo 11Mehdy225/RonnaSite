@@ -69,6 +69,10 @@
       "destination": "/seo/kavelyo.html"
     },
     {
+      "source": "/realisations/bookin",
+      "destination": "/seo/bookin.html"
+    },
+    {
       "source": "/realisations/:slug",
       "destination": "/seo/realisation-detail.html"
     },
