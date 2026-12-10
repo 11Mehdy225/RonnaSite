@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO.jsx";
 
+const BOOKIN_URL = "https://bookin.ronnagroup.net";
+const BOOKIN_ONBOARDING_URL = `${BOOKIN_URL}/onboarding`;
+
 const ASSETS = {
   home: "/realisations/bookin/bookin-accueil.jpg",
   dashboard: "/realisations/bookin/bookin-tableau-de-bord.jpg",
@@ -10,18 +13,65 @@ const ASSETS = {
 };
 
 const FEATURES = [
-  "Page publique de réservation",
-  "Prestations et tarifs",
-  "Créneaux selon les disponibilités",
-  "Demandes de réservation",
-  "Agenda mensuel",
-  "Ajout manuel de rendez-vous",
-  "Fiches clientes",
-  "Gestion des horaires",
-  "Pauses et fermetures",
-  "Alertes dans l’application",
-  "Suivi de l’activité",
-  "Accès sécurisé",
+  "Page de réservation personnalisée",
+  "Prestations, formules, prix et acomptes",
+  "Agenda et disponibilités automatiques",
+  "Fichier clients et historique",
+  "Alertes et notifications",
+  "WhatsApp et communications clients",
+  "Revenus, dépenses et statistiques",
+  "Programmes de fidélité",
+  "Campagnes clients",
+  "Stocks et réapprovisionnements",
+  "Application Android de gestion",
+  "Accès sécurisé à l’activité",
+];
+
+const PLANS = [
+  {
+    name: "Essentiel",
+    tagline: "Réserver et organiser",
+    price: "15 000 FCFA",
+    annual: "150 000 FCFA par an",
+    features: [
+      "Page de réservation personnalisée",
+      "Réservations et prestations illimitées",
+      "Agenda et disponibilités automatiques",
+      "Fichier clients et tableau de bord",
+    ],
+    cta: "Choisir Essentiel",
+    url: `${BOOKIN_ONBOARDING_URL}?plan=essential`,
+  },
+  {
+    name: "Pro",
+    tagline: "Développer et piloter",
+    price: "20 000 FCFA",
+    annual: "200 000 FCFA par an",
+    badge: "Le plus populaire",
+    featured: true,
+    features: [
+      "Tout le forfait Essentiel",
+      "Acompte et notifications WhatsApp",
+      "Fidélité, revenus et dépenses",
+      "Statistiques et exports détaillés",
+    ],
+    cta: "Choisir Pro",
+    url: `${BOOKIN_ONBOARDING_URL}?plan=pro`,
+  },
+  {
+    name: "Business",
+    tagline: "Automatiser et optimiser",
+    price: "25 000 FCFA",
+    annual: "250 000 FCFA par an",
+    features: [
+      "Tout le forfait Pro",
+      "Assistant et relances automatiques",
+      "Stocks et réapprovisionnements",
+      "Rapports avancés et support prioritaire",
+    ],
+    cta: "Choisir Business",
+    url: `${BOOKIN_ONBOARDING_URL}?plan=business`,
+  },
 ];
 
 const AUDIENCES = [
@@ -50,7 +100,7 @@ export default function BookinDetail() {
     <>
       <SEO
         title="Bookin — Réservation et gestion d’activité | Ronna Group"
-        description="Découvrez Bookin, la plateforme Web de réservation et de gestion d’activité conçue par Ronna Group pour les professionnels de la beauté, du bien-être et des services."
+        description="Découvrez Bookin, la plateforme de réservation et de gestion conçue par Ronna Group : agenda, clients, prestations, WhatsApp, fidélité, finances et statistiques."
         canonical="https://www.ronnagroup.net/realisations/bookin"
         image={ASSETS.home}
         type="website"
@@ -61,7 +111,7 @@ export default function BookinDetail() {
           name: "Bookin",
           applicationCategory: "BusinessApplication",
           operatingSystem: "Web browser",
-          url: "https://bookin.ronnagroup.net",
+          url: BOOKIN_URL,
           image: "https://www.ronnagroup.net/realisations/bookin/bookin-accueil.jpg",
           description: "Plateforme Web de réservation et de gestion d’activité conçue par Ronna Group pour les professionnels travaillant sur rendez-vous.",
           creator: { "@type": "Organization", name: "Ronna Group", url: "https://www.ronnagroup.net" },
@@ -81,7 +131,7 @@ export default function BookinDetail() {
               pour les professionnels qui travaillent sur rendez-vous.
             </p>
             <div className="rg-bookin__hero-actions">
-              <a href="https://bookin.ronnagroup.net" target="_blank" rel="noreferrer">Accéder à Bookin</a>
+              <a href={BOOKIN_ONBOARDING_URL} target="_blank" rel="noreferrer">Essayer Bookin gratuitement</a>
               <a href="#produit">Découvrir la solution</a>
             </div>
             <span className="rg-bookin__online"><i /> Plateforme Web disponible en ligne</span>
@@ -183,9 +233,45 @@ export default function BookinDetail() {
           <div className="rg-bookin__audience-list">{AUDIENCES.map((audience) => <span key={audience}>{audience}</span>)}</div>
         </section>
 
+        <section className="rg-bookin__pricing" id="forfaits">
+          <div className="rg-bookin__pricing-head">
+            <span className="rg-bookin__eyebrow">Forfaits Bookin</span>
+            <h2>Des forfaits adaptés à chaque activité.</h2>
+            <p>Choisissez les outils utiles aujourd’hui et faites évoluer votre espace au rythme de votre activité.</p>
+          </div>
+          <div className="rg-bookin__pricing-grid">
+            {PLANS.map((plan) => (
+              <article className={`rg-bookin__plan${plan.featured ? " rg-bookin__plan--featured" : ""}`} key={plan.name}>
+                <div className="rg-bookin__plan-head">
+                  {plan.badge && <span className="rg-bookin__plan-badge">{plan.badge}</span>}
+                  <h3>{plan.name}</h3>
+                  <p>{plan.tagline}</p>
+                </div>
+                <div className="rg-bookin__plan-price">
+                  <strong>{plan.price}</strong>
+                  <span>par mois</span>
+                </div>
+                <p className="rg-bookin__plan-annual">{plan.annual}</p>
+                <ul>
+                  {plan.features.map((feature) => <li key={feature}>{feature}</li>)}
+                </ul>
+                <a href={plan.url} target="_blank" rel="noreferrer">{plan.cta}</a>
+              </article>
+            ))}
+          </div>
+          <div className="rg-bookin__pricing-banner">
+            <div className="rg-bookin__pricing-benefits" aria-label="Avantages de l’essai Bookin">
+              <span>30 jours offerts</span>
+              <span>Sans carte bancaire</span>
+              <span>Sans engagement</span>
+            </div>
+            <a href={BOOKIN_ONBOARDING_URL} target="_blank" rel="noreferrer">Créer mon espace Bookin</a>
+          </div>
+        </section>
+
         <section className="rg-bookin__cta">
           <div><span className="rg-bookin__eyebrow">Organisez la suite</span><h2>Transformez chaque demande en rendez-vous bien organisé.</h2><p>Créez votre espace, configurez vos prestations et partagez votre lien de réservation.</p></div>
-          <a href="https://bookin.ronnagroup.net" target="_blank" rel="noreferrer">Accéder à Bookin</a>
+          <a href={BOOKIN_ONBOARDING_URL} target="_blank" rel="noreferrer">Créer mon espace Bookin</a>
         </section>
       </main>
       <style>{css}</style>
@@ -195,13 +281,22 @@ export default function BookinDetail() {
 
 const css = `
 .rg-bookin{--violet:#7160e8;--violet-soft:#b8adff;--ink:#141416;--paper:#f7f7f5;min-height:100vh;padding-top:110px;overflow:hidden;background:#080d1d;color:#fff}.rg-bookin *{box-sizing:border-box;min-width:0}.rg-bookin a{text-decoration:none}.rg-bookin__eyebrow{display:block;color:var(--violet-soft);font-size:12px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}.rg-bookin__hero{max-width:1280px;margin:0 auto;padding:68px 28px 86px;display:grid;grid-template-columns:minmax(360px,.8fr) minmax(0,1.2fr);gap:48px;align-items:center}.rg-bookin__back{display:inline-flex;margin-bottom:34px;color:rgba(255,255,255,.62);font-size:14px;font-weight:750}.rg-bookin__brand{margin:18px 0 8px;display:flex;align-items:center;gap:15px}.rg-bookin__brand>svg{width:64px;height:64px;flex:0 0 auto}.rg-bookin__brand h1{margin:0;font-size:clamp(58px,7vw,88px);line-height:.9;letter-spacing:-4px}.rg-bookin__brand p{margin:10px 0 0;color:var(--violet-soft);font-size:15px;font-weight:800}.rg-bookin__hero h2{max-width:580px;margin:28px 0 17px;font-size:clamp(32px,4vw,50px);line-height:1.04;letter-spacing:-1.8px}.rg-bookin__hero-copy>p{max-width:590px;margin:0;color:rgba(255,255,255,.68);font-size:17px;line-height:1.72}.rg-bookin__hero-actions{margin-top:29px;display:flex;gap:10px;flex-wrap:wrap}.rg-bookin__hero-actions a,.rg-bookin__cta>a{min-height:48px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:var(--violet);color:#fff;font-size:14px;font-weight:850}.rg-bookin__hero-actions a:last-child{background:rgba(255,255,255,.04)}.rg-bookin__online{margin-top:20px;display:flex;align-items:center;gap:9px;color:rgba(255,255,255,.61);font-size:13px}.rg-bookin__online i{width:7px;height:7px;border-radius:50%;background:#55c88a;box-shadow:0 0 0 5px rgba(85,200,138,.11)}.rg-bookin__hero-visual,.rg-bookin__frame{margin:0;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:#fff;box-shadow:0 30px 90px rgba(0,0,0,.34)}.rg-bookin__hero-visual{aspect-ratio:1.62}.rg-bookin__hero-visual img,.rg-bookin__frame img{width:100%;height:100%;display:block;object-fit:cover}.rg-bookin__product{padding:86px max(28px,calc((100vw - 1120px)/2));display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;background:var(--paper);color:var(--ink)}.rg-bookin__product .rg-bookin__eyebrow,.rg-bookin__operations .rg-bookin__eyebrow{color:#594bc4}.rg-bookin h2{margin:12px 0 0;font-size:clamp(34px,4.5vw,54px);line-height:1.05;letter-spacing:-1.8px}.rg-bookin__product-copy{display:grid;gap:13px}.rg-bookin__product-copy p{margin:0;color:#65656f;font-size:16px;line-height:1.75}.rg-bookin__product-copy strong{margin-top:8px;padding-top:17px;border-top:1px solid #dedee2;color:#252529;font-size:14px}.rg-bookin__booking,.rg-bookin__features{padding:90px 28px;background:#0d1326}.rg-bookin__section-head{max-width:820px;margin:0 auto 36px;text-align:center}.rg-bookin__section-head>p{max-width:680px;margin:16px auto 0;color:rgba(255,255,255,.62);font-size:16px;line-height:1.7}.rg-bookin__frame--booking{max-width:1200px;aspect-ratio:2.03;margin:0 auto}.rg-bookin__journey{max-width:1200px;margin:16px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.rg-bookin__journey article{padding:21px 19px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.035)}.rg-bookin__journey h3{margin:0 0 8px;font-size:17px}.rg-bookin__journey p{margin:0;color:rgba(255,255,255,.57);font-size:13px;line-height:1.55}.rg-bookin__dashboard{max-width:1200px;margin:0 auto;padding:90px 28px;display:grid;grid-template-columns:minmax(320px,.75fr) minmax(0,1.25fr);gap:52px;align-items:center}.rg-bookin__dashboard-copy>p{margin:18px 0 0;color:rgba(255,255,255,.64);font-size:16px;line-height:1.72}.rg-bookin__dashboard-copy ul{margin:25px 0 0;padding:0;display:grid;gap:10px;list-style:none}.rg-bookin__dashboard-copy li{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.73);font-size:14px}.rg-bookin__dashboard-copy li::before{content:"";width:7px;height:7px;margin-right:10px;display:inline-block;border-radius:50%;background:var(--violet)}.rg-bookin__dashboard .rg-bookin__frame{aspect-ratio:1.84}.rg-bookin__operations{padding:90px max(28px,calc((100vw - 1120px)/2));background:var(--paper);color:var(--ink)}.rg-bookin__section-head--light>p{color:#6b6b75}.rg-bookin__operations-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.rg-bookin__operations-grid article{min-height:210px;padding:28px;border:1px solid #dedee4;border-radius:17px;background:#fff}.rg-bookin__operations-grid span{color:#6656da;font-size:11px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase}.rg-bookin__operations-grid h3{margin:35px 0 11px;font-size:24px}.rg-bookin__operations-grid p{margin:0;color:#686873;font-size:15px;line-height:1.65}.rg-bookin__relations{max-width:1120px;margin:0 auto;padding:90px 28px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.rg-bookin__relations article{padding:34px;border:1px solid rgba(255,255,255,.1);border-radius:19px;background:rgba(255,255,255,.035)}.rg-bookin__relations h2{font-size:clamp(30px,3.7vw,45px)}.rg-bookin__relations p{margin:17px 0 0;color:rgba(255,255,255,.62);font-size:15px;line-height:1.75}.rg-bookin__feature-grid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.rg-bookin__feature-grid article{min-height:112px;padding:20px;display:flex;align-items:flex-start;gap:13px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.03)}.rg-bookin__feature-grid i{width:11px;height:11px;flex:0 0 auto;margin-top:4px;border:3px solid var(--violet);border-radius:50%}.rg-bookin__feature-grid h3{margin:0;font-size:15px;line-height:1.45}.rg-bookin__mobile{padding:90px max(28px,calc((100vw - 1050px)/2));display:grid;grid-template-columns:300px 1fr;gap:70px;align-items:center;background:var(--paper);color:var(--ink)}.rg-bookin__mobile .rg-bookin__eyebrow{color:#594bc4}.rg-bookin__phone{width:250px;height:460px;margin:auto;padding:15px;border:8px solid #202024;border-radius:38px;background:#fff;box-shadow:0 25px 70px rgba(20,20,22,.18)}.rg-bookin__phone>span{width:78px;height:18px;margin:0 auto 30px;display:block;border-radius:999px;background:#202024}.rg-bookin__phone>div{height:360px;padding:24px;display:grid;align-content:start;gap:18px;border-radius:24px;background:linear-gradient(155deg,#eeeaff,#fbfbfa)}.rg-bookin__phone svg{width:54px;height:54px}.rg-bookin__phone i{height:54px;border:1px solid #dedbea;border-radius:13px;background:#fff}.rg-bookin__mobile>div:last-child>p{margin:19px 0 0;color:#65656f;font-size:16px;line-height:1.75}.rg-bookin__mobile strong{width:max-content;margin-top:23px;padding:10px 12px;display:block;border:1px solid #cfc9ff;border-radius:999px;background:#eeeaff;color:#4c40af;font-size:13px}.rg-bookin__mobile small{max-width:620px;margin-top:13px;display:block;color:#81818a;font-size:13px;line-height:1.6}.rg-bookin__audience{max-width:1120px;margin:0 auto;padding:90px 28px;display:grid;grid-template-columns:.95fr 1.05fr;gap:65px;align-items:center}.rg-bookin__audience-list{display:flex;gap:9px;flex-wrap:wrap}.rg-bookin__audience-list span{padding:10px 13px;border:1px solid rgba(113,96,232,.28);border-radius:999px;background:rgba(113,96,232,.1);color:#cec7ff;font-size:13px;font-weight:750}.rg-bookin__cta{max-width:1120px;margin:0 auto 78px;padding:44px 38px;display:flex;align-items:center;justify-content:space-between;gap:45px;border:1px solid rgba(255,255,255,.11);border-radius:22px;background:linear-gradient(135deg,#171d35,#10162b)}.rg-bookin__cta>div{max-width:760px}.rg-bookin__cta h2{font-size:clamp(30px,4vw,46px)}.rg-bookin__cta p{margin:15px 0 0;color:rgba(255,255,255,.62);font-size:16px;line-height:1.65}.rg-bookin__cta>a{flex:0 0 auto}.rg-bookin a:focus-visible{outline:3px solid var(--violet-soft);outline-offset:4px}
+.rg-bookin__pricing{padding:90px 28px;background:linear-gradient(180deg,#080d1d,#0e1326)}
+.rg-bookin__pricing-head{max-width:1120px;margin:0 auto 38px;text-align:center}.rg-bookin__pricing-head>p{max-width:720px;margin:16px auto 0;color:rgba(255,255,255,.66);font-size:17px;line-height:1.7}
+.rg-bookin__pricing-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.rg-bookin__plan{position:relative;padding:62px 26px 26px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.025));box-shadow:0 20px 55px rgba(0,0,0,.15);transition:transform var(--motion-content) var(--motion-ease),border-color var(--motion-fast) var(--motion-ease),box-shadow var(--motion-content) var(--motion-ease)}
+.rg-bookin__plan:hover{transform:translateY(-4px);border-color:rgba(184,173,255,.42);box-shadow:0 28px 70px rgba(0,0,0,.25)}.rg-bookin__plan--featured{border-color:rgba(156,140,255,.78);background:linear-gradient(155deg,rgba(113,96,232,.2),rgba(255,255,255,.035));box-shadow:0 28px 80px rgba(71,53,175,.23)}
+.rg-bookin__plan-badge{position:absolute;top:18px;right:18px;padding:7px 10px;border:1px solid rgba(184,173,255,.32);border-radius:999px;background:rgba(113,96,232,.22);color:#ded9ff;font-size:13px;font-weight:850}.rg-bookin__plan-head h3{margin:0;font-size:29px;letter-spacing:-.6px}.rg-bookin__plan-head p{margin:9px 0 0;color:rgba(255,255,255,.6);font-size:16px;line-height:1.5}
+.rg-bookin__plan-price{margin-top:28px;display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap}.rg-bookin__plan-price strong{font-size:clamp(29px,3vw,38px);line-height:1;letter-spacing:-1px}.rg-bookin__plan-price span{color:rgba(255,255,255,.52);font-size:14px}.rg-bookin__plan-annual{margin:10px 0 0;color:var(--violet-soft);font-size:15px;font-weight:800}
+.rg-bookin__plan ul{margin:26px 0 28px;padding:22px 0 0;display:grid;gap:12px;border-top:1px solid rgba(255,255,255,.1);list-style:none}.rg-bookin__plan li{position:relative;padding-left:24px;color:rgba(255,255,255,.76);font-size:15px;line-height:1.5}.rg-bookin__plan li::before{content:"✓";position:absolute;left:0;color:var(--violet-soft);font-weight:950}.rg-bookin__plan>a,.rg-bookin__pricing-banner>a{min-height:50px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(184,173,255,.38);border-radius:999px;background:#fff;color:#17131f;font-size:15px;font-weight:900;text-align:center}.rg-bookin__plan>a{width:100%;margin-top:auto}.rg-bookin__plan--featured>a{background:var(--violet);color:#fff}
+.rg-bookin__pricing-banner{max-width:1200px;margin:18px auto 0;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid rgba(184,173,255,.2);border-radius:18px;background:rgba(113,96,232,.08)}.rg-bookin__pricing-benefits{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap}.rg-bookin__pricing-benefits span{position:relative;padding-left:20px;color:rgba(255,255,255,.78);font-size:15px;font-weight:750}.rg-bookin__pricing-benefits span::before{content:"✓";position:absolute;left:0;color:var(--violet-soft);font-weight:950}.rg-bookin__pricing-banner>a{flex:0 0 auto;background:var(--violet);color:#fff}
 .rg-bookin__mobile{padding-inline:max(28px,calc((100vw - 1120px)/2));grid-template-columns:minmax(380px,.9fr) minmax(0,1.1fr)}
 .rg-bookin__mobile-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:center}
 .rg-bookin__mobile-gallery figure{margin:0;overflow:hidden;border:1px solid #dedee4;border-radius:28px;background:#fff;box-shadow:0 24px 60px rgba(20,20,22,.14)}
 .rg-bookin__mobile-gallery figure:first-child{transform:translateY(24px)}
 .rg-bookin__mobile-gallery img{width:100%;height:auto;display:block}
-@media(max-width:980px){.rg-bookin__hero,.rg-bookin__dashboard{grid-template-columns:1fr}.rg-bookin__hero-copy,.rg-bookin__dashboard-copy{max-width:760px}.rg-bookin__product,.rg-bookin__audience{grid-template-columns:1fr;gap:34px}.rg-bookin__journey{grid-template-columns:1fr 1fr}.rg-bookin__cta{margin-inline:28px;align-items:flex-start;flex-direction:column}.rg-bookin__cta>a{align-self:stretch}}
+@media(max-width:980px){.rg-bookin__hero,.rg-bookin__dashboard{grid-template-columns:1fr}.rg-bookin__hero-copy,.rg-bookin__dashboard-copy{max-width:760px}.rg-bookin__product,.rg-bookin__audience{grid-template-columns:1fr;gap:34px}.rg-bookin__journey{grid-template-columns:1fr 1fr}.rg-bookin__pricing-grid{max-width:720px;grid-template-columns:1fr}.rg-bookin__pricing-banner{max-width:720px;align-items:flex-start;flex-direction:column}.rg-bookin__pricing-banner>a{width:100%}.rg-bookin__cta{margin-inline:28px;align-items:flex-start;flex-direction:column}.rg-bookin__cta>a{align-self:stretch}}
 @media(max-width:680px){.rg-bookin{padding-top:88px}.rg-bookin__hero{padding:42px 16px 58px;gap:34px}.rg-bookin__back{margin-bottom:28px}.rg-bookin__brand>svg{width:52px;height:52px}.rg-bookin__brand h1{font-size:56px;letter-spacing:-3px}.rg-bookin__hero h2{font-size:34px}.rg-bookin__hero-copy>p{font-size:16px}.rg-bookin__hero-actions{flex-direction:column}.rg-bookin__hero-actions a{width:100%}.rg-bookin__hero-visual,.rg-bookin__frame{border-radius:14px}.rg-bookin__product{padding:58px 18px}.rg-bookin__booking,.rg-bookin__features{padding:64px 16px}.rg-bookin__section-head{text-align:left}.rg-bookin__section-head>p{font-size:15px}.rg-bookin__frame--booking{aspect-ratio:1.2}.rg-bookin__frame--booking img{object-position:center;object-fit:cover}.rg-bookin__journey{grid-template-columns:1fr}.rg-bookin__dashboard{padding:64px 18px;gap:30px}.rg-bookin__operations{padding:64px 18px}.rg-bookin__operations-grid,.rg-bookin__relations,.rg-bookin__feature-grid{grid-template-columns:1fr}.rg-bookin__operations-grid article{min-height:0}.rg-bookin__relations{padding:64px 18px}.rg-bookin__relations article{padding:26px 22px}.rg-bookin__mobile{padding:64px 18px;grid-template-columns:1fr;gap:40px}.rg-bookin__phone{width:220px;height:410px}.rg-bookin__phone>div{height:310px}.rg-bookin__mobile strong{width:auto}.rg-bookin__audience{padding:64px 18px}.rg-bookin__cta{margin:0 18px 58px;padding:30px 22px}.rg-bookin__cta>a{width:100%;text-align:center}}
-@media(max-width:680px){.rg-bookin__mobile{gap:56px}.rg-bookin__mobile-gallery{gap:10px}.rg-bookin__mobile-gallery figure{border-radius:20px}.rg-bookin__mobile-gallery figure:first-child{transform:translateY(16px)}}
+@media(max-width:680px){.rg-bookin__pricing{padding:64px 16px}.rg-bookin__pricing-head{text-align:left}.rg-bookin__plan{padding:58px 20px 22px}.rg-bookin__plan-badge{right:14px}.rg-bookin__pricing-banner{padding:22px 20px}.rg-bookin__pricing-benefits{align-items:flex-start;flex-direction:column}.rg-bookin__mobile{gap:56px}.rg-bookin__mobile-gallery{gap:10px}.rg-bookin__mobile-gallery figure{border-radius:20px}.rg-bookin__mobile-gallery figure:first-child{transform:translateY(16px)}}
 @media(prefers-reduced-motion:reduce){.rg-bookin *{scroll-behavior:auto!important;transition:none!important}}
 `;
