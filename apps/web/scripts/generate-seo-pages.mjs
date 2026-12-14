@@ -29,6 +29,8 @@ const pages = [
   ["mentions-legales", "Mentions légales | Ronna Group", "Mentions légales et informations relatives au site officiel de Ronna Group."],
   ["conditions-utilisation", "Conditions d’utilisation | Ronna Group", "Conditions d’utilisation des services Ronna Group et de Kavelyo, notamment pour les projets, réunions, décisions, actions et documents."],
   ["politique-confidentialite", "Politique de confidentialité | Ronna Group", "Politique de confidentialité de Ronna Group relative aux comptes, services, projets, réunions, décisions, actions et documents."],
+  ["gboro-privacy", "Politique de confidentialité de GBORO | Ronna Group", "Politique de confidentialité de l’application GBORO : données techniques, notifications, prestataires et droits des utilisateurs."],
+  ["gboro-terms", "Conditions d’utilisation de GBORO | Ronna Group", "Conditions d’utilisation de l’application GBORO : accès, informations sportives, notifications, propriété intellectuelle et responsabilité."],
   ["creation-site-web-abidjan", "Création de site web à Abidjan | Ronna Group", "Ronna Group conçoit des sites web professionnels, rapides et adaptés au mobile pour les entreprises et institutions à Abidjan et en Côte d’Ivoire."],
   ["developpement-application-web-mobile", "Développement d’applications à Abidjan | Ronna Group", "Applications web, mobiles et solutions métier sur mesure pour digitaliser les opérations des entreprises en Côte d’Ivoire."],
   ["transformation-digitale-cote-ivoire", "Transformation digitale en Côte d’Ivoire | Ronna Group", "Ronna Group accompagne les entreprises ivoiriennes dans leur stratégie numérique, leur organisation et la mise en œuvre de solutions utiles."],
@@ -80,6 +82,10 @@ for (const [slug, title, description] of pages) {
         ? "realisations/kavelyo"
         : slug === "bookin"
           ? "realisations/bookin"
+        : slug === "gboro-privacy"
+          ? "gboro/privacy"
+        : slug === "gboro-terms"
+          ? "gboro/terms"
         : slug;
   const canonical = `${siteUrl}/${canonicalSlug}`;
   fs.writeFileSync(path.join(seoDir, `${slug}.html`), injectMeta(template, { title, description, canonical }));

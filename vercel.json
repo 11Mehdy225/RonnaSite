@@ -125,6 +125,14 @@
       "destination": "/seo/politique-confidentialite.html"
     },
     {
+      "source": "/gboro/privacy",
+      "destination": "/seo/gboro-privacy.html"
+    },
+    {
+      "source": "/gboro/terms",
+      "destination": "/seo/gboro-terms.html"
+    },
+    {
       "source": "/creation-site-web-abidjan",
       "destination": "/seo/creation-site-web-abidjan.html"
     },
